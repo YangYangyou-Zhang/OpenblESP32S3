@@ -1,0 +1,59 @@
+{
+  "target": "esp32s3Openbl",
+  "board": "OpenblESP32S3drone",
+  "firmware_string": "ArduCopter V4.7.3 OpenblS3-spoolfix1 (d9c5097c)",
+  "base_revision": "d9c5097c3d8333435712ffed86bca8ce00c4bb46",
+  "idf_revision": "cc3203dc4f087ab41b434afff1ed7520c6d90993",
+  "gcc": "13.2.0",
+  "waf_copter_duration": "2m18.788s",
+  "target_chip": "esp32s3",
+  "flash_settings": {
+    "flash_mode": "dio",
+    "flash_size": "8MB",
+    "flash_freq": "80m"
+  },
+  "flash_files": {
+    "0x0": "bootloader/bootloader.bin",
+    "0x20000": "ardupilot.bin",
+    "0x10000": "partition_table/partition-table.bin"
+  },
+  "app_size_bytes": 1683312,
+  "elf_sha256": "f8d297911d0c309c42c51d1ae7acfd919fd336f18914164328a92940c207b19f",
+  "takeoff_check": {
+    "symbol": "Copter::takeoff_check()",
+    "virtual_address": "0x42015904",
+    "size_bytes": 164,
+    "bytes_sha256": "f4287800f2e44691a539ffd656d306c81db0a9c1dc9ecd73190af9a1a676fa4d",
+    "original_size_bytes": 5,
+    "matched_app_and_elf": true
+  },
+  "board_definition_matches_original_except_version_label": true,
+  "idf_sdkconfig_header_identical_to_original": true,
+  "bootloader_identical_to_original": false,
+  "partition_table_identical_to_original": true,
+  "original_archive_inputs_unchanged": true,
+  "host_regression_checks_passed": 43,
+  "physical_board_test": "not performed",
+  "files_sha256": {
+    "ardupilot.bin": "975067991ebfd4bd9cfc252086fedb952f6f6c724fb0158cc5ee3178565f40f8",
+    "bootloader/bootloader.bin": "644d48839d3c5452aa3099b493ebad37a7ead1b25164e2eac4f55420e68d6beb",
+    "partition_table/partition-table.bin": "f4bc7c29b47dd1244aecd181bcc80e46be065822ddfabd11e954f9d75edf927c",
+    "flash_args": "dbdcf38adf2b9171c639375fcfbaa5aab8bd044f6ac35db82cd23d63dd068e28",
+    "flasher_args.json": "eda0a5a3984b14378513b1f77f480bde6723cab96d96707db8147de556a426d7"
+  },
+  "upstream_release": "Copter-4.7.3",
+  "upstream_tree": "c8ee7fc264b1a7839d1f532f2b318d215a4eac1f",
+  "upstream_release_date": "2026-11-14",
+  "artifact_origin": "Openbl custom board build; not distributed by upstream",
+  "embedded_version_fields": [
+    4,
+    7,
+    3,
+    255
+  ],
+  "runtime_label_from_descriptor": "ArduCopter V4.7.3 OpenblS3-spoolfix1 (d9c5097c)",
+  "factory_size_bytes": 3145728,
+  "factory_free_bytes": 1462416,
+  "image_checksum_and_appended_sha256_verified": true,
+  "partition_table_md5_verified": true
+}

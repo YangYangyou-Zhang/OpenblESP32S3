@@ -1,0 +1,61 @@
+Copter::takeoff_check()
+42015904:	006136        	entry	a1, 48
+42015907:	aa4081        	l32r	a8, 42000208 <_stext+0x1e8> (42092d44 <_ZN6AP_HAL6millisEv>)
+4201590a:	0008e0        	callx8	a8
+4201590d:	36d262        	addmi	a6, a2, 0x3600
+42015910:	202682        	l32i	a8, a6, 128
+42015913:	0a7d      	mov.n	a7, a10
+42015915:	d30892        	l8ui	a9, a8, 211
+42015918:	89cc      	bnez.n	a9, 42015924 <_ZN6Copter13takeoff_checkEv+0x20>
+4201591a:	34d222        	addmi	a2, a2, 0x3400
+4201591d:	2462a2        	s32i	a10, a2, 144
+42015920:	002086        	j	420159a6 <_ZN6Copter13takeoff_checkEv+0xa2>
+42015923:	069200        	ee.ldf.64.xp	f9, f0, a0, a2
+42015926:	0629cc3f 	ee.vmulas.s16.accx.ld.ip.qup	q5, a3, 0x1c0, q7, q0, q2, q1
+4201592a:	000013        	lsi	f1, a0, 0
+4201592d:	aa1381        	l32r	a8, 4200017c <_stext+0x15c> (3fcab488 <hal>)
+42015930:	01cd      	mov.n	a12, a1
+42015932:	0888      	l32i.n	a8, a8, 0
+42015934:	b14b      	addi.n	a11, a1, 4
+42015936:	b8a8      	l32i.n	a10, a8, 44
+42015938:	0a88      	l32i.n	a8, a10, 0
+4201593a:	212882        	l32i	a8, a8, 132
+4201593d:	0008e0        	callx8	a8
+42015940:	0abc      	beqz.n	a10, 42015974 <_ZN6Copter13takeoff_checkEv+0x70>
+42015942:	abec81        	l32r	a8, 420008f4 <_stext+0x8d4> (42be0000 <_etext+0xaa4750>)
+42015945:	010103        	lsi	f0, a1, 4
+42015948:	fa1850        	wfr	f1, a8
+4201594b:	4b0100        	olt.s	b0, f1, f0
+4201594e:	0e1076        	bt	b0, 42015960 <_ZN6Copter13takeoff_checkEv+0x5c>
+42015951:	acae81        	l32r	a8, 42000c0c <_stext+0xbec> (42c70000 <_etext+0xb34750>)
+42015954:	000113        	lsi	f1, a1, 0
+42015957:	fa2850        	wfr	f2, a8
+4201595a:	4b0210        	olt.s	b0, f2, f1
+4201595d:	130076        	bf	b0, 42015974 <_ZN6Copter13takeoff_checkEv+0x70>
+42015960:	34d292        	addmi	a9, a2, 0x3400
+42015963:	242982        	l32i	a8, a9, 144
+42015966:	d0a7a2        	movi	a10, 0x7d0
+42015969:	c08780        	sub	a8, a7, a8
+4201596c:	36ba87        	bgeu	a10, a8, 420159a6 <_ZN6Copter13takeoff_checkEv+0xa2>
+4201596f:	000346        	j	42015980 <_ZN6Copter13takeoff_checkEv+0x7c>
+42015972:	820000        	mull	a0, a0, a0
+42015975:	0c2026        	beqi	a0, 2, 42015985 <_ZN6Copter13takeoff_checkEv+0x81>
+42015978:	9209      	s32i.n	a0, a2, 36
+4201597a:	d348      	l32i.n	a4, a3, 52
+4201597c:	000986        	j	420159a6 <_ZN6Copter13takeoff_checkEv+0xa2>
+4201597f:	00          	.byte	00
+42015980:	246972        	s32i	a7, a9, 144
+42015983:	faa040        	rfr	a10, f0
+42015986:	aa4381        	l32r	a8, 42000294 <_stext+0x274> (400022a4 <__extendsfdf2>)
+42015989:	0008e0        	callx8	a8
+4201598c:	0aed      	mov.n	a14, a10
+4201598e:	94a0a2        	movi	a10, 148
+42015991:	34daa2        	addmi	a10, a10, 0x3400
+42015994:	ac9cd1        	l32r	a13, 42000c04 <_stext+0xbe4> (3c1440a7 <_flash_rodata_start+0x3f87>)
+42015997:	ac9cc1        	l32r	a12, 42000c08 <_stext+0xbe8> (3c1440b8 <_flash_rodata_start+0x3f98>)
+4201599a:	0bfd      	mov.n	a15, a11
+4201599c:	a2aa      	add.n	a10, a2, a10
+4201599e:	2b0c      	movi.n	a11, 2
+420159a0:	201110        	or	a1, a1, a1
+420159a3:	4a77e5        	call8	42060120 <_ZN3GCS9send_textE12MAV_SEVERITYPKcz>
+420159a6:	f01d      	retw.n

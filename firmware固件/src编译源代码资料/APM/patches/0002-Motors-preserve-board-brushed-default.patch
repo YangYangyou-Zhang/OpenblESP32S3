@@ -1,0 +1,21 @@
+Subject: [PATCH] Motors: preserve the original Openbl brushed PWM default
+
+Base: ArduPilot 97775f82cec5bd50296c523be9baa0dacef9bb9e
+
+Reproduce the earlier Openbl board-specific change, documented separately in
+brushed-pwm-default-change.txt. Other boards retain the NORMAL default.
+
+--- a/libraries/AP_Motors/AP_MotorsMulticopter.cpp
++++ b/libraries/AP_Motors/AP_MotorsMulticopter.cpp
+@@ -95,7 +95,10 @@
+     // @Values: 0:Normal,1:OneShot,2:OneShot125,3:Brushed,4:DShot150,5:DShot300,6:DShot600,7:DShot1200,8:PWMRange,9:PWMAngle
+     // @User: Advanced
+     // @RebootRequired: True
+-    AP_GROUPINFO("PWM_TYPE", 15, AP_MotorsMulticopter, _pwm_type, float(PWMType::NORMAL)),
++#ifndef AP_MOTORS_PWM_TYPE_DEFAULT
++#define AP_MOTORS_PWM_TYPE_DEFAULT float(PWMType::NORMAL)
++#endif
++    AP_GROUPINFO("PWM_TYPE", 15, AP_MotorsMulticopter, _pwm_type, AP_MOTORS_PWM_TYPE_DEFAULT),
+
+     // @Param: PWM_MIN
+     // @DisplayName: PWM output minimum

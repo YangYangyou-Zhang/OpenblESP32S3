@@ -1,0 +1,82 @@
+define HAL_ESP32_BOARD_NAME "OpenblESP32S3drone"
+
+define HAL_ESP32_RMT_RX_PIN_NUMBER GPIO_NUM_14
+
+// IMU
+define HAL_INS_DEFAULT HAL_INS_MPU60XX_I2C
+define INS_MAX_INSTANCES 1  # only here for binary identicality
+
+IMU Invensense I2C:0:0x68 ROTATION_NONE
+
+# probe for I2C BMP280, but allow init on board variants without onboard baro too
+BARO BMP280 I2C:0:0x76
+BARO BMP280 I2C:0:0x77
+define HAL_BARO_ALLOW_INIT_NO_BARO
+define AP_BARO_BACKEND_DEFAULT_ENABLED 0
+define AP_BARO_BMP280_ENABLED 1
+
+define ALLOW_ARM_NO_COMPASS
+define AP_COMPASS_PROBING_ENABLED 1
+define HAL_COMPASS_AUTO_ROT_DEFAULT 2
+
+# ADC - GPIO2 = ADC1_CH1 (ADC1 safe for WiFi coexistence)
+#         Channel        Gain  ArduPilotPin
+ESP32_ADC_PIN ADC_CHANNEL_1 11   2
+
+# 2 use udp, 1 use tcp...  for udp,client needs to connect as UDPCL in missionplanner etc to 192.168.4.1 port 14550
+define HAL_ESP32_WIFI 2
+
+define WIFI_SSID "ardupilot123"
+define WIFI_PWD "ardupilot123"
+
+//RCOUT which pins are used?
+
+ESP32_RCOUT GPIO_NUM_1
+ESP32_RCOUT GPIO_NUM_3
+ESP32_RCOUT GPIO_NUM_4
+ESP32_RCOUT GPIO_NUM_5
+ESP32_RCOUT GPIO_NUM_6
+ESP32_RCOUT GPIO_NUM_7
+ESP32_RCOUT GPIO_NUM_8
+ESP32_RCOUT GPIO_NUM_9
+
+# SPI BUS setup, including gpio, dma, etc
+
+# SPI per-device setup, including speeds, etc.
+
+# I2C bus list
+#             Port       SDA         SCL         SPEED    INTERNAL SOFT
+ESP32_I2CBUS  I2C_NUM_0  GPIO_NUM_11 GPIO_NUM_10 400*KHZ  true     true
+ESP32_I2CBUS  I2C_NUM_1  GPIO_NUM_40 GPIO_NUM_41 100*KHZ  true     false
+
+# rcin on what pin?
+# define HAL_ESP32_RCIN GPIO_NUM_14
+
+
+//HARDWARE UARTS
+#             PORT        RXPIN        TXPIN
+ESP32_SERIAL  UART_NUM_0  GPIO_NUM_44  GPIO_NUM_43
+ESP32_SERIAL  UART_NUM_1  GPIO_NUM_17  GPIO_NUM_18
+
+# USB OTG serial for MAVLink param config (ESP32-S3 USB-serial-JTAG auto-enabled)
+# define HAL_ESP32_USB_CDC_ENABLED 1
+
+define HAL_LOGGING_FILESYSTEM_ENABLED 0
+define HAL_LOGGING_DATAFLASH_ENABLED 0
+define HAL_LOGGING_MAVLINK_ENABLED 0
+
+define HAL_LOGGING_BACKENDS_DEFAULT 0
+
+define AP_RCPROTOCOL_ENABLED 0
+
+define AP_FILESYSTEM_ESP32_ENABLED 0
+define AP_SCRIPTING_ENABLED 0
+# define HAL_USE_EMPTY_STORAGE 1
+
+# brushed motor PWM type as compile-time default (avoid defaults.parm loading order issue)
+define AP_MOTORS_PWM_TYPE_DEFAULT 3
+
+# disable all frames for sim on hw except quad to save DRAM .bss
+define AP_MOTORS_FRAME_DEFAULT_ENABLED 1
+define AP_MOTORS_FRAME_QUAD_ENABLED 1
+

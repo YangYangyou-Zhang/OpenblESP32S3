@@ -1,0 +1,7 @@
+# The fork merges this base into non-default labels. No flight target is inherited.
+CONFIG_BOARD_TOOLCHAIN="xtensa-esp32s3-elf"
+CONFIG_BOARD_ARCHITECTURE="esp32s3"
+CONFIG_BOARD_ROMFSROOT="openbl_esp32s3_diag"
+CONFIG_BOARD_CONSTRAINED_MEMORY=y
+CONFIG_BOARD_ROOT_PATH="/etc"
+CONFIG_BOARD_PARAM_FILE="/dev/null"

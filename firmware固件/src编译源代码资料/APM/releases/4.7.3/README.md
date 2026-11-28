@@ -1,0 +1,21 @@
+# OpenblESP32S3 · ArduCopter 4.7.3
+
+**[本板 4.7.3 固件包](../../../../built已编译固件/APM/ArduCopter-4.7.3-d9c5097c-spoolfix1/README.md)已编译并通过镜像校验，未刷板、未试飞。** [beta7 台架包](../../../../built已编译固件/APM/ArduCopter-4.7.0-beta7-97775f82-spoolfix1/README.md)另行保留。  
+**The [4.7.3 board package](../../../../built已编译固件/APM/ArduCopter-4.7.3-d9c5097c-spoolfix1/README.md) has been compiled and its flash images verified; it has not been flashed or flown.** The [beta7 bench package](../../../../built已编译固件/APM/ArduCopter-4.7.0-beta7-97775f82-spoolfix1/README.md) is kept separately.
+
+## 官方版本 / Upstream release
+
+[ArduPilot 发布页](https://github.com/ArduPilot/ardupilot/releases/tag/Copter-4.7.3)及[发布说明](https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.3/ArduCopter/ReleaseNotes.txt)列出 4.7.3（2026-11-14）。[官方版本标识](https://firmware.ardupilot.org/Copter/stable-4.7.3/CubeOrange/firmware-version.txt)为 `4.7.3-FIRMWARE_VERSION_TYPE_OFFICIAL`。该标识用于核对上游版本，**CubeOrange 的镜像不适用于 ESP32-S3**。  
+The [ArduPilot release](https://github.com/ArduPilot/ardupilot/releases/tag/Copter-4.7.3) and [release notes](https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.3/ArduCopter/ReleaseNotes.txt) identify 4.7.3 (2026-11-14). The [official version marker](https://firmware.ardupilot.org/Copter/stable-4.7.3/CubeOrange/firmware-version.txt) reads `4.7.3-FIRMWARE_VERSION_TYPE_OFFICIAL`. That marker identifies the upstream release only; **a CubeOrange image is not compatible with an ESP32-S3**.
+
+[upstream.json](upstream.json)记录正式标签、完整提交 `d9c5097c3d8333435712ffed86bca8ce00c4bb46`、官方源码包 URL、SHA-256 和关键文件的 Git 对象 ID。子模块和编译工具不包含在上游源码压缩包内。  
+[upstream.json](upstream.json) records the tag, full commit `d9c5097c3d8333435712ffed86bca8ce00c4bb46`, upstream source URL, SHA-256 and Git object IDs for board-relevant files. The upstream source tarball does not include submodule contents or build tools.
+
+## 本板适配 / Board adaptation
+
+- 上游 4.7.3 的[起飞检查](https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.3/ArduCopter/takeoff_check.cpp#L7-L54)仍把整个 `Copter::takeoff_check()` 放在 ESC 遥测条件内。对这块无 ESC 遥测的四轴，单纯升到正式版不会释放 `spoolup_block`。本包沿用 [0001 怠速修复](../../patches/0001-Copter-clear-spoolup-block-without-esc-telem.patch)与独立的 [0002 有刷启动默认值](../../patches/0002-Motors-preserve-board-brushed-default.patch)；0003 只用于无 Git 源码导出的构建。见[完整说明](../../spoolfix1.md)。  
+  Upstream 4.7.3 still guards the entire [takeoff check](https://github.com/ArduPilot/ardupilot/blob/Copter-4.7.3/ArduCopter/takeoff_check.cpp#L7-L54) with ESC telemetry. On this quad without ESC telemetry, upgrading alone cannot release `spoolup_block`. This package includes the [0001 ground-idle fix](../../patches/0001-Copter-clear-spoolup-block-without-esc-telem.patch) and the separate [0002 brushed startup default](../../patches/0002-Motors-preserve-board-brushed-default.patch); 0003 is only for building Git-free exports. See the [full explanation](../../spoolfix1.md).
+- 三个[现有补丁](../../patches/)已在 4.7.3 标签上零模糊应用。原版无遥测四轴复现故障（5/16）；修复后 16/16，全部四种配置共 43/43。见[本次主机回归记录](../../../../built已编译固件/APM/ArduCopter-4.7.3-d9c5097c-spoolfix1/regression-results.txt)。  
+  All three [patches](../../patches/) applied to the 4.7.3 tag without fuzzy matching. The original non-telemetry multicopter reproduced the fault (5/16); the fix passed 16/16 and all four configurations passed 43/43. See [this build’s host regression results](../../../../built已编译固件/APM/ArduCopter-4.7.3-d9c5097c-spoolfix1/regression-results.txt).
+- 使用本目录的[4.7.3 版本覆盖文件](spoolfix1-extra-hwdef.dat)、原[板定义](../../esp32s3Openbl/)与原默认参数；在独立源码树核对固定的源文件和 48 项源码版本后，以 ESP-IDF 5.3.1 对应提交和 Xtensa GCC 13.2.0 构建。实际应用描述符为 `4.7.3 / OFFICIAL`，运行时版本带 `OpenblS3-spoolfix1`，属于本项目定制镜像。见[验证报告](../../../../built已编译固件/APM/ArduCopter-4.7.3-d9c5097c-spoolfix1/build-verification.json)。  
+  The build used the [4.7.3 version overlay](spoolfix1-extra-hwdef.dat), original [board definition](../../esp32s3Openbl/) and defaults. An isolated tree with verified release files and 48 pinned source revisions was built with the pinned ESP-IDF 5.3.1 revision and Xtensa GCC 13.2.0. The application descriptor encodes `4.7.3 / OFFICIAL`, with `OpenblS3-spoolfix1` in its runtime label to identify it as a custom image. See the [verification report](../../../../built已编译固件/APM/ArduCopter-4.7.3-d9c5097c-spoolfix1/build-verification.json).

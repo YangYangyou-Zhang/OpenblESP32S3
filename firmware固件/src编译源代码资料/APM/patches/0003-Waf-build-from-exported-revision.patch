@@ -1,0 +1,25 @@
+Subject: [PATCH] Waf: read a pinned revision when building a Git-free source export
+
+Build-host-only support for this project's no-Git source exports. Each exported
+repository has .git-revision written from git rev-parse at export time. Validate
+it as a full object ID; ordinary Git checkouts keep their existing behavior.
+
+--- a/Tools/ardupilotwaf/git_submodule.py
++++ b/Tools/ardupilotwaf/git_submodule.py
+@@ -159,6 +159,16 @@
+     bld.add_post_fun(_post_fun)
+
+ def _git_head_hash(ctx, path, short=False, hash_abbrev=8):
++    revision_file = os.path.join(path, '.git-revision')
++    if not os.path.exists(os.path.join(path, '.git')) and os.path.isfile(revision_file):
++        with open(revision_file, encoding='ascii') as f:
++            revision = f.read().strip()
++        if not re.fullmatch(r'[0-9a-f]{40}', revision):
++            raise Errors.WafError('Invalid exported revision in ' + revision_file)
++        if short:
++            return revision[:hash_abbrev]
++        return revision
++
+     cmd = [ctx.env.get_flat('GIT'), 'rev-parse']
+     if short:
+         cmd.append(f'--short={hash_abbrev}')

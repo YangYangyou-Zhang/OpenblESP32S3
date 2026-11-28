@@ -1,0 +1,2 @@
+# Build identity only; retain the archived board wiring and runtime defaults.
+define AP_CUSTOM_FIRMWARE_STRING "ArduCopter V4.7.3 OpenblS3-spoolfix1"

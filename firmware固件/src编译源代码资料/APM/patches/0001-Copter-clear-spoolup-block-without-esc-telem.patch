@@ -1,0 +1,39 @@
+Subject: [PATCH] Copter: complete takeoff checks without ESC telemetry
+
+Base: ArduPilot 97775f82cec5bd50296c523be9baa0dacef9bb9e
+
+Keep multicopter spool-up handling and the CPU load check outside the ESC
+telemetry guard. Only the ESC-specific state and RPM check require telemetry.
+Helicopter behavior and telemetry-enabled multicopter behavior are unchanged.
+
+--- a/ArduCopter/takeoff_check.cpp
++++ b/ArduCopter/takeoff_check.cpp
+@@ -7,13 +7,15 @@
+ // detects if the vehicle should be allowed to takeoff or not and sets the motors.blocked flag
+ void Copter::takeoff_check()
+ {
+-#if HAL_WITH_ESC_TELEM && FRAME_CONFIG != HELI_FRAME
++#if FRAME_CONFIG != HELI_FRAME
+     // if motors have become unblocked return immediately
+     // this ensures the motors can only be blocked immediately after arming
+     uint32_t now_ms = AP_HAL::millis();
+     if (!motors->get_spoolup_block()) {
+         takeoff_check_warning_ms = now_ms;
++#if HAL_WITH_ESC_TELEM
+         takeoff_check_state.warning_ms = now_ms;
++#endif
+         return;
+     }
+
+@@ -26,7 +28,11 @@
+     }
+
+     // Run the common motor checks (called early so it can clear its warning timer when disarmed)
++#if HAL_WITH_ESC_TELEM
+     const bool motor_check_passed = motors_takeoff_check(g2.takeoff_rpm_min, g2.takeoff_rpm_max);
++#else
++    const bool motor_check_passed = true;
++#endif
+
+     // Check system load
+     float avg_load, peak_load;

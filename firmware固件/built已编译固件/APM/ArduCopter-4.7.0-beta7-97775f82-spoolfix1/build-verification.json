@@ -1,0 +1,48 @@
+{
+  "target": "esp32s3Openbl",
+  "board": "OpenblESP32S3drone",
+  "firmware_string": "ArduCopter V4.7.0-beta7 OpenblS3-spoolfix1 (97775f82)",
+  "base_revision": "97775f82cec5bd50296c523be9baa0dacef9bb9e",
+  "idf_revision": "cc3203dc4f087ab41b434afff1ed7520c6d90993",
+  "gcc": "13.2.0",
+  "waf_copter_duration": "2m18.776s",
+  "target_chip": "esp32s3",
+  "flash_settings": {
+    "flash_mode": "dio",
+    "flash_size": "8MB",
+    "flash_freq": "80m"
+  },
+  "flash_files": {
+    "0x0": "bootloader/bootloader.bin",
+    "0x20000": "ardupilot.bin",
+    "0x10000": "partition_table/partition-table.bin"
+  },
+  "app_size_bytes": 1683680,
+  "elf_sha256": "9623d6fd0aad41074d61631f86978a55aba7ba0bba96d4ce27d60da63dfa3072",
+  "takeoff_check": {
+    "symbol": "Copter::takeoff_check()",
+    "virtual_address": "0x42015984",
+    "size_bytes": 164,
+    "bytes_sha256": "fe5273ed24ca93e1e63a43a6df2a2e2baa1fef3f63e622383fb13eecf2889107",
+    "original_size_bytes": 5,
+    "matched_app_and_elf": true
+  },
+  "board_definition_matches_original_except_version_label": true,
+  "idf_sdkconfig_header_identical_to_original": true,
+  "bootloader_identical_to_original": false,
+  "partition_table_identical_to_original": true,
+  "original_archive_inputs_unchanged": true,
+  "host_regression_checks_passed": 43,
+  "physical_board_test": "not performed",
+  "files_sha256": {
+    "ardupilot.bin": "108ddb7af81f6dcd26e2dd7c076877380d22d09a9e643844d8b0db9cda1b96c0",
+    "bootloader/bootloader.bin": "f6298bc72d64a568413c870da930dec5afa70625e2577a837539bd7219a5dd88",
+    "partition_table/partition-table.bin": "f4bc7c29b47dd1244aecd181bcc80e46be065822ddfabd11e954f9d75edf927c",
+    "flash_args": "dbdcf38adf2b9171c639375fcfbaa5aab8bd044f6ac35db82cd23d63dd068e28",
+    "flasher_args.json": "eda0a5a3984b14378513b1f77f480bde6723cab96d96707db8147de556a426d7"
+  },
+  "factory_size_bytes": 3145728,
+  "factory_free_bytes": 1462048,
+  "image_checksum_and_appended_sha256_verified": true,
+  "partition_table_md5_verified": true
+}

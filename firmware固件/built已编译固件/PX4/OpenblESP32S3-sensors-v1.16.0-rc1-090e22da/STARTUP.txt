@@ -1,0 +1,93 @@
+# OpenblESP32S3 PX4 sensors + brushed PWM - startup script as shipped in this
+# image (ROMFS /etc/init.d/rcS, read back from the running board over the
+# MAVLink shell; comment lines are removed by PX4's ROMFS pruner).
+# 本镜像实际运行的启动脚本（ROMFS /etc/init.d/rcS，从运行中的板子经 MAVLink shell 读回；
+# 注释行已被 PX4 ROMFS 裁除）。
+#
+# MAVLink: /dev/ttyACM0 (native USB). dataman must run first, then a 5 s wait so
+# the CDC link is ready, then one short write to the CDC before mavlink start
+# (without it the link stays silent when the host is attached across a reset).
+# The last line, "mavlink boot_complete", is what enables the parameter protocol
+# (list/read/write) right after boot instead of after the 20 s fallback.
+# GPS: UART1 /dev/ttyS1, GPS_1_CONFIG=201. PWM: GPIO1/3/4/5/6/7/8/9.
+set +e
+set R /
+echo "OpenblESP32S3 PX4 | IMU + baro + EKF2 | brushed PWM | GPS UART1"
+dataman start -r
+sleep 5
+echo "OpenblESP32S3 PX4 boot" > /dev/ttyACM0
+mavlink start -d /dev/ttyACM0
+param set IMU_GYRO_RATEMAX 250
+mpu9250_i2c -I -b 1 start
+bmp280 -I -b 1 -a 0x76 start
+bmp280 -I -b 1 -a 0x77 start
+spl06  -I -b 1 -a 0x76 start
+spl06  -I -b 1 -a 0x77 start
+sensors start
+if param compare GPS_1_CONFIG 201
+then
+gps start -d /dev/ttyS1 -b p:SER_GPS1_BAUD
+fi
+ekf2 start
+set VEHICLE_TYPE none
+param set-default SYS_AUTOSTART 4001
+if param compare SYS_AUTOSTART 4001
+then
+. ${R}etc/init.d/airframes/4001_quad_x
+param set-default PWM_MAIN_FUNC1 101
+param set-default PWM_MAIN_FUNC2 102
+param set-default PWM_MAIN_FUNC3 103
+param set-default PWM_MAIN_FUNC4 104
+fi
+if param compare SYS_AUTOSTART 6001
+then
+. ${R}etc/init.d/airframes/6001_hexa_x
+param set-default PWM_MAIN_FUNC1 101
+param set-default PWM_MAIN_FUNC2 102
+param set-default PWM_MAIN_FUNC3 103
+param set-default PWM_MAIN_FUNC4 104
+param set-default PWM_MAIN_FUNC5 105
+param set-default PWM_MAIN_FUNC6 106
+fi
+if param compare SYS_AUTOSTART 8001
+then
+. ${R}etc/init.d/airframes/8001_octo_x
+param set-default PWM_MAIN_FUNC1 101
+param set-default PWM_MAIN_FUNC2 102
+param set-default PWM_MAIN_FUNC3 103
+param set-default PWM_MAIN_FUNC4 104
+param set-default PWM_MAIN_FUNC5 105
+param set-default PWM_MAIN_FUNC6 106
+param set-default PWM_MAIN_FUNC7 107
+param set-default PWM_MAIN_FUNC8 108
+fi
+if param compare SYS_AUTOSTART 11001
+then
+. ${R}etc/init.d/airframes/11001_hexa_cox
+param set-default PWM_MAIN_FUNC1 101
+param set-default PWM_MAIN_FUNC2 102
+param set-default PWM_MAIN_FUNC3 103
+param set-default PWM_MAIN_FUNC4 104
+param set-default PWM_MAIN_FUNC5 105
+param set-default PWM_MAIN_FUNC6 106
+fi
+if param compare SYS_AUTOSTART 12001
+then
+. ${R}etc/init.d/airframes/12001_octo_cox
+param set-default PWM_MAIN_FUNC1 101
+param set-default PWM_MAIN_FUNC2 102
+param set-default PWM_MAIN_FUNC3 103
+param set-default PWM_MAIN_FUNC4 104
+param set-default PWM_MAIN_FUNC5 105
+param set-default PWM_MAIN_FUNC6 106
+param set-default PWM_MAIN_FUNC7 107
+param set-default PWM_MAIN_FUNC8 108
+fi
+rc_update start
+manual_control start
+commander start
+pwm_out start
+. ${R}etc/init.d/rc.vehicle_setup
+navigator start
+load_mon start
+mavlink boot_complete

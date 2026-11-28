@@ -1,0 +1,8 @@
+#!/bin/sh
+# Core, work queues, parameters in RAM, and uORB were initialized before NSH.
+# No sensor is touched at boot. Do not source common, serial, SD or airframe scripts.
+echo "OpenblESP32S3 PX4 diag1 | bench only | no motors"
+ver hw
+openbl_diag time
+uorb status
+echo "NSH: ver all, uorb status, openbl_diag time, openbl_diag whoami"

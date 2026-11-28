@@ -1,0 +1,25 @@
+{
+  "chip": "esp32s3",
+  "module": "ESP32-S3-WROOM-1 N16R8 (16 MB flash, 8 MB PSRAM)",
+  "flash_files": {
+    "0x00000": "bootloader-16m-qio.bin",
+    "0x08000": "partition-table-16m.bin",
+    "0x10000": "openbl_esp32s3_sensors.bin"
+  },
+  "format": "separate segments, not a merged image; preserve individual image headers",
+  "flash_size": "16MB",
+  "factory_size": "0x400000",
+  "partitions": [
+    {"name": "nvs", "type": "data", "subtype": "nvs", "offset": "0x9000", "size": "0x6000"},
+    {"name": "phy_init", "type": "data", "subtype": "phy", "offset": "0xf000", "size": "0x1000"},
+    {"name": "factory", "type": "app", "subtype": "factory", "offset": "0x10000", "size": "0x400000"},
+    {"name": "params", "type": "data", "subtype": "0x40", "offset": "0x410000", "size": "0x40000"},
+    {"name": "storage", "type": "data", "subtype": "0x41", "offset": "0x450000", "size": "0xbb0000"}
+  ],
+  "partition_source": "partitions-16m.csv",
+  "partition_table_sha256": "38e169fd2af443388b72140c47e1ba8120e25a7351ba9dc11dcb317737685691",
+  "notes": [
+    "The params and storage partitions are reserved by the table but no NuttX MTD or parameter backend uses them yet; parameters stay in RAM.",
+    "The application image header stays DIO / 40 MHz / 16 MB; the runtime flash mode is set by the second-stage bootloader (QIO at 80 MHz)."
+  ]
+}

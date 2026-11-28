@@ -1,0 +1,35 @@
+Subject: [PATCH] Rescan flat firmware archives at the final Openbl diag1 link
+
+Diagnostic target only. No undefined-symbol suppression, whole-archive, or runtime change.
+
+--- a/platforms/nuttx/CMakeLists.txt
++++ b/platforms/nuttx/CMakeLists.txt
+@@ -270,6 +270,19 @@
+ 	target_link_libraries(nuttx_c INTERFACE nuttx_sched) # nxsched_get_streams
+ 
+ 	# Do not pull the vendor's Wi-Fi/PHY archives into the motor-inert diagnostic target.
++	# The minimal flat build has a genuine static-archive cycle: board init and
++	# the work queue reference members of parameters/px4_layer listed earlier.
++	# CMake appends those transitive archives after target_link_libraries().
++	# Keep ld's normal lazy extraction, but close its group after the final archive.
++	set(esp32s3_group_end -Wl,--end-group)
++	if(PX4_CONFIG STREQUAL "openbl_esp32s3_diag")
++		if(NOT CMAKE_CXX_LINK_EXECUTABLE MATCHES "<LINK_LIBRARIES>")
++			message(FATAL_ERROR "diag1 requires a C++ link rule with <LINK_LIBRARIES>")
++		endif()
++		set(esp32s3_group_end)
++		string(REPLACE "<LINK_LIBRARIES>" "<LINK_LIBRARIES> -Wl,--end-group"
++			CMAKE_CXX_LINK_EXECUTABLE "${CMAKE_CXX_LINK_EXECUTABLE}")
++	endif()
+ 	set(esp32s3_radio_archives)
+ 	if(NOT PX4_CONFIG STREQUAL "openbl_esp32s3_diag")
+ 		set(esp32s3_radio_archives
+@@ -320,7 +333,7 @@
+ 			${NUTTX_STARTUP_OBJS}
+ 			${esp32s3_radio_archives}
+ 
+-		-Wl,--end-group
++		${esp32s3_group_end}
+ 
+ 		m
+ 		gcc

@@ -1,0 +1,10 @@
+{
+  "chip": "esp32s3",
+  "flash_files": {
+    "0x00000": "bootloader.bin",
+    "0x08000": "partition-table.bin",
+    "0x10000": "openbl_esp32s3_diag.bin"
+  },
+  "format": "separate segments, not a merged image; preserve individual image headers",
+  "factory_size": "0x300000"
+}

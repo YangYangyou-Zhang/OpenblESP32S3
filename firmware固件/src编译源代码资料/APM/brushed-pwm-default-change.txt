@@ -1,0 +1,24 @@
+服务器代码修改记录 (2026-06-24)
+
+文件: libraries/AP_Motors/AP_MotorsMulticopter.cpp
+说明: 添加 MOT_PWM_TYPE 编译时默认值覆盖支持，解决 defaults.parm
+       加载顺序导致首次启动 brushed motor PWM 模式不生效的问题。
+
+修改位置: 第 98 行附近
+
+修改前:
+    AP_GROUPINFO("PWM_TYPE", 15, AP_MotorsMulticopter, _pwm_type, float(PWMType::NORMAL)),
+
+修改后:
+#ifndef AP_MOTORS_PWM_TYPE_DEFAULT
+#define AP_MOTORS_PWM_TYPE_DEFAULT float(PWMType::NORMAL)
+#endif
+    AP_GROUPINFO("PWM_TYPE", 15, AP_MotorsMulticopter, _pwm_type, AP_MOTORS_PWM_TYPE_DEFAULT),
+
+配合 hwdef.dat:
+    define AP_MOTORS_PWM_TYPE_DEFAULT 3
+
+原理:
+- defaults.parm 在首次启动时，init_rc_out() 先于 reload_defaults_file(true) 调用
+- 导致 MOT_PWM_TYPE=3 虽写入参数值，但 update_pwm_type() 已用 NORMAL 模式执行完毕
+- 通过编译时 define 设置默认值，彻底绕过加载顺序问题

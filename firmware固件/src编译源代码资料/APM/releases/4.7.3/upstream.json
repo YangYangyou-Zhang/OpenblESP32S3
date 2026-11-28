@@ -1,0 +1,27 @@
+{
+  "repository": "https://github.com/ArduPilot/ardupilot",
+  "tag": "Copter-4.7.3",
+  "commit": "d9c5097c3d8333435712ffed86bca8ce00c4bb46",
+  "tree": "c8ee7fc264b1a7839d1f532f2b318d215a4eac1f",
+  "upstream_version": "4.7.3-FIRMWARE_VERSION_TYPE_OFFICIAL",
+  "upstream_release_date": "2026-11-14",
+  "version_marker": "https://firmware.ardupilot.org/Copter/stable-4.7.3/CubeOrange/firmware-version.txt",
+  "source_url": "https://codeload.github.com/ArduPilot/ardupilot/tar.gz/d9c5097c3d8333435712ffed86bca8ce00c4bb46",
+  "source_archive_bytes": 321953604,
+  "source_archive_sha256": "b2a83f8e919ee719b0093b38c5259e519564545dfb32fc56656f469de4d4b195",
+  "source_archive_pax_git_commit_verified": true,
+  "ids_of_selected_upstream_files": {
+    "ArduCopter/ReleaseNotes.txt": "c1e59d3ede9e7bf9edeb8080736e377592493e88",
+    "ArduCopter/takeoff_check.cpp": "ce20f56c0ff150f8fc20874c00a5e54f68f518a1",
+    "ArduCopter/version.h": "845d91d3be077932d48aeb06ea0bf16266a24be2",
+    "Tools/ardupilotwaf/git_submodule.py": "f517c3325123c81e86d52c692731fcd5b126bfb6",
+    "Tools/scripts/esp32_get_idf.sh": "491949f4d316bdd09d857c3ec5c8da91ca2b9f1f",
+    "libraries/AP_HAL_ESP32/RCOutput.cpp": "c67429c2da17b7d79f239fdd1d606fa9d4e907ab",
+    "libraries/AP_HAL_ESP32/targets/esp32s3/esp-idf/sdkconfig.defaults": "c346336842fc5ab7683218e8b68eef6389d8474d",
+    "libraries/AP_HAL_ESP32/targets/esp32s3/partitions.csv": "8a292ba165f5172e311cffeb6bd598fd58eed548",
+    "libraries/AP_Motors/AP_MotorsMulticopter.cpp": "27519e66b53f2d7aefcac518da4217d3d59660c5"
+  },
+  "stable_takeoff_check_matches_beta7_byte_for_byte": true,
+  "three_patches_apply_to_stable_source": true,
+  "idf_revision": "cc3203dc4f087ab41b434afff1ed7520c6d90993"
+}
