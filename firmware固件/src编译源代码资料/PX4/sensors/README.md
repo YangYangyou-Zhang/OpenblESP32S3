@@ -38,8 +38,8 @@ python3 /path/to/PX4/sensors/apply_overlay.py /path/to/private/PX4-Autopilot
 早期变换以精确原文为锚点的脚本记录在 [patches/](patches/README.md)（构建树不是 Git 仓库，没有 `git diff`）；表中所有代码/脚本改动直接以最终文件收录在 `overlay/` 中，由 [SOURCE-SHA256SUMS](SOURCE-SHA256SUMS) 逐项校验。  
 Earlier transformations are recorded as exact-anchor scripts in [patches/](patches/README.md) (the build tree is not a Git repository, so there is no `git diff`); every code/script change is carried as a final file in `overlay/`, verified item by item against [SOURCE-SHA256SUMS](SOURCE-SHA256SUMS).
 
-`platforms/nuttx/CMakeLists.txt` 里的 ESP 镜像参数对 `diag|gcs|sensors` 三个目标统一为 `--flash_size 16MB`；本包只重编并实板验收 `sensors`。`gcs` 的最后一次实板验收是 2026-11-27 的 4 MB 布局，`nuttx-config/gcs/defconfig` 仍是那时的 N4 芯片选择；本轮没有重编 gcs，它的镜像不在本包内。  
-The ESP image arguments apply `--flash_size 16MB` to diag, gcs and sensors alike; only `sensors` was rebuilt and verified on hardware in this package. `gcs` was last verified on 2026-11-27 against the 4 MB layout and was not rebuilt in this round, so its image is not part of this package.
+`platforms/nuttx/CMakeLists.txt` 里的 ESP 镜像参数对 `diag|gcs|sensors` 三个目标统一为 `--flash_size 16MB`；本包只重编并实板验收 `sensors`。`gcs` 的最后一次实板验收是 2026-11-27 的 4 MB 布局，`nuttx-config/gcs/defconfig` 仍是那时的 N4 芯片选择（打包时统一为 LF 行尾，内容不变）；本轮没有重编 gcs，它的镜像不在本包内。  
+The ESP image arguments apply `--flash_size 16MB` to diag, gcs and sensors alike; only `sensors` was rebuilt and verified on hardware in this package. `gcs` was last verified on 2026-11-27 against the 4 MB layout and keeps its N4 chip selection (`nuttx-config/gcs/defconfig`, normalized to LF when packaged, content unchanged); it was not rebuilt in this round, so its image is not part of this package.
 
 ## sensors 目标内容 / What the sensors target contains
 
