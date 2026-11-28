@@ -1,0 +1,16 @@
+# Line endings: keep everything LF in the repository and in checkouts.
+# The firmware/source packages carry shell scripts (rcS, rc.mc_*, rc.vehicle_setup),
+# NuttX defconfigs and SHA-256 manifests whose bytes are part of the delivery:
+# a CRLF conversion would break the scripts on the target and invalidate the hashes.
+* text=auto eol=lf
+
+*.bin binary
+*.elf binary
+*.hex binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.zip binary
+*.7z binary
