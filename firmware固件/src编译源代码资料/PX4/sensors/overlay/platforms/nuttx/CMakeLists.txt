@@ -130,6 +130,7 @@ if(CONFIG_NET)
 	target_link_libraries(nuttx_fs INTERFACE nuttx_net)
 endif()
 
+
 file(RELATIVE_PATH PX4_BINARY_DIR_REL ${CMAKE_CURRENT_BINARY_DIR} ${PX4_BINARY_DIR})
 
 # only in the cygwin environment: convert absolute linker script path to mixed windows (C:/...)
@@ -201,6 +202,7 @@ if (NOT CONFIG_BUILD_FLAT)
 		)
 
 	target_link_libraries(nuttx_c INTERFACE nuttx_proxies)
+
 
 	target_link_libraries(px4 PRIVATE
 
@@ -275,7 +277,7 @@ else()
 	# CMake appends those transitive archives after target_link_libraries().
 	# Keep ld's normal lazy extraction, but close its group after the final archive.
 	set(esp32s3_group_end -Wl,--end-group)
-	if(PX4_CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors)$")
+	if(PX4_CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors|wifi)$")
 		if(NOT CMAKE_CXX_LINK_EXECUTABLE MATCHES "<LINK_LIBRARIES>")
 			message(FATAL_ERROR "diag1 requires a C++ link rule with <LINK_LIBRARIES>")
 		endif()
@@ -284,13 +286,14 @@ else()
 			CMAKE_CXX_LINK_EXECUTABLE "${CMAKE_CXX_LINK_EXECUTABLE}")
 	endif()
 	set(esp32s3_radio_archives)
-	if(NOT PX4_CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors)$")
+	if(PX4_CONFIG MATCHES "^openbl_esp32s3_wifi$" OR NOT PX4_CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors)$")
 		set(esp32s3_radio_archives
-			${PX4_STARTUP_DIR}/esp32s3/esp-hal-3rdparty/components/esp_wifi/lib/esp32s3/libnet80211.a
-			${PX4_STARTUP_DIR}/esp32s3/esp-hal-3rdparty/components/esp_wifi/lib/esp32s3/libcore.a
-			${PX4_STARTUP_DIR}/esp32s3/esp-hal-3rdparty/components/esp_wifi/lib/esp32s3/libpp.a
-			${PX4_STARTUP_DIR}/esp32s3/esp-hal-3rdparty/components/esp_wifi/lib/esp32s3/libwapi.a
+			${PX4_STARTUP_DIR}/chip/esp-hal-3rdparty/components/esp_wifi/lib/esp32s3/libnet80211.a
+			${PX4_STARTUP_DIR}/chip/esp-hal-3rdparty/components/esp_wifi/lib/esp32s3/libcore.a
+			${PX4_STARTUP_DIR}/chip/esp-hal-3rdparty/components/esp_wifi/lib/esp32s3/libpp.a
+			${PX4_STARTUP_DIR}/chip/esp-hal-3rdparty/components/esp_wifi/lib/esp32s3/libwapi.a
 			${PX4_STARTUP_DIR}/chip/esp-hal-3rdparty/components/esp_phy/lib/esp32s3/libphy.a
+			${PX4_STARTUP_DIR}/chip/esp-hal-3rdparty/components/esp_coex/lib/esp32s3/libcoexist.a
 		)
 	endif()
 	target_link_libraries(nuttx_arch
@@ -351,7 +354,7 @@ else()
 	endif()
 
 	set(esp32s3_image_args)
-	if(PX4_CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors)$")
+	if(PX4_CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors|wifi)$")
 		set(esp32s3_image_args --flash_mode dio --flash_freq 40m --flash_size 16MB)
 	endif()
 	add_custom_command(OUTPUT ${PX4_BINARY_OUTPUT}
@@ -386,7 +389,7 @@ if (CONFIG_INTELHEX_BINARY)
 endif()
 
 # No registered PX4 uploader board ID exists for the Openbl diagnostic image.
-if(PX4_CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors)$")
+if(PX4_CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors|wifi)$")
     string(REPLACE "openbl_esp32s3_" "openbl_" openbl_bin_name ${PX4_CONFIG})
     add_custom_target(${openbl_bin_name}_bin ALL DEPENDS ${PX4_BINARY_OUTPUT})
 elseif(TARGET parameters_xml AND TARGET airframes_xml)

@@ -70,7 +70,7 @@ function(px4_add_git_submodule)
 		file(RELATIVE_PATH REL_PATH ${PX4_SOURCE_DIR} ${CMAKE_CURRENT_SOURCE_DIR}/${PATH})
 	endif()
 
-	if(CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors)$" AND EXISTS "${PX4_SOURCE_DIR}/.openbl-source-tag")
+	if(CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors|wifi)$" AND EXISTS "${PX4_SOURCE_DIR}/.openbl-source-tag")
 		set(pin "${PX4_SOURCE_DIR}/${REL_PATH}/.git-revision")
 		if(NOT EXISTS "${pin}")
 			message(FATAL_ERROR "Openbl diag1: missing pinned source export for ${REL_PATH}")

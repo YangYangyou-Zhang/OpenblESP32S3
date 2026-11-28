@@ -127,7 +127,7 @@ endif()
 
 # The diagnostic source export has no Git checkout. Verify the recorded base
 # instead of reporting v0.0.0 or using a tag from an enclosing repository.
-if(CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors)$" AND EXISTS "${PX4_SOURCE_DIR}/.openbl-source-tag")
+if(CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors|wifi)$" AND EXISTS "${PX4_SOURCE_DIR}/.openbl-source-tag")
     file(STRINGS "${PX4_SOURCE_DIR}/.openbl-source-tag" PX4_GIT_TAG LIMIT_COUNT 1)
     if(NOT PX4_GIT_TAG STREQUAL "v1.16.0-rc1")
         message(FATAL_ERROR "Openbl diag1: source tag does not match the selected port")

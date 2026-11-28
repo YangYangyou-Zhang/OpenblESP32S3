@@ -33,6 +33,15 @@
 # error "UART1 is the GPS port: TX17/RX18 115200 8N1 without flow control"
 #endif
 
+/* UART2 is the TEL1 MAVLink port: TX2/RX12, 115200 8N1, no flow control. */
+#if defined(CONFIG_ESP32S3_UART2) && \
+    (CONFIG_ESP32S3_UART2_TXPIN != 2 || CONFIG_ESP32S3_UART2_RXPIN != 12 || \
+     !defined(CONFIG_UART2_BAUD) || CONFIG_UART2_BAUD != 115200 || \
+     CONFIG_UART2_BITS != 8 || CONFIG_UART2_PARITY != 0 || CONFIG_UART2_2STOP != 0 || \
+     defined(CONFIG_UART2_IFLOWCONTROL) || defined(CONFIG_UART2_OFLOWCONTROL))
+# error "UART2 is the TEL1 port: TX2/RX12 115200 8N1 without flow control"
+#endif
+
 /* Brushed outputs: 8 LEDC channels from two timer groups. */
 #if defined(CONFIG_ESP32S3_LEDC) && \
     (!defined(CONFIG_PWM_MULTICHAN) || !defined(CONFIG_PWM_NCHANNELS) || CONFIG_PWM_NCHANNELS < 8)
@@ -42,8 +51,7 @@
 #if defined(CONFIG_ARCH_LEDS) || defined(CONFIG_DEV_GPIO) || \
     defined(CONFIG_ESP_MCPWM) || defined(CONFIG_ESP_RMT) || \
     defined(CONFIG_ESP32S3_SPI2) || defined(CONFIG_ESP32S3_SPI3) || defined(CONFIG_ESP32S3_SDMMC) || \
-    defined(CONFIG_ESP32S3_SPIFLASH) || defined(CONFIG_MTD) || defined(CONFIG_ESPRESSIF_WIFI) || \
-    defined(CONFIG_ESP32S3_UART2) || defined(CONFIG_ESP32S3_I2C1) || \
+     /* WiFi allowed by the wifi target */ \
     defined(CONFIG_I2C_DRIVER)
 # error "a peripheral outside the bench profile is enabled"
 #endif

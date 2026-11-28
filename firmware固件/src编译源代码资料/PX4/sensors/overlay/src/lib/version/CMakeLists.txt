@@ -31,7 +31,7 @@
 #
 ############################################################################
 
-if(CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors)$" AND EXISTS "${PX4_SOURCE_DIR}/.openbl-source-tag")
+if(CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors|wifi)$" AND EXISTS "${PX4_SOURCE_DIR}/.openbl-source-tag")
     set(px4_git_ver_header ${CMAKE_CURRENT_BINARY_DIR}/build_git_version.h)
     add_custom_command(OUTPUT ${px4_git_ver_header}
         COMMAND ${PYTHON_EXECUTABLE} ${PX4_SOURCE_DIR}/Tools/openbl_diag1/version_header.py ${PX4_SOURCE_DIR} ${px4_git_ver_header}

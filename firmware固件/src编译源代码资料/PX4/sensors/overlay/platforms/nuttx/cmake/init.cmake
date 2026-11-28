@@ -77,7 +77,7 @@ execute_process(
 	OUTPUT_FILE ${CMAKE_CURRENT_BINARY_DIR}/nuttx_olddefconfig.log
 	RESULT_VARIABLE ret
 )
-if(PX4_CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors)$" AND NOT ret EQUAL 0)
+if(PX4_CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors|wifi)$" AND NOT ret EQUAL 0)
 	message(FATAL_ERROR "Openbl diag1: NuttX olddefconfig failed (${ret}); see ${CMAKE_CURRENT_BINARY_DIR}/nuttx_olddefconfig.log")
 endif()
 execute_process(

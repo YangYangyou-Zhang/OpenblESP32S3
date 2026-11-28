@@ -73,6 +73,56 @@ static int print_heap(void)
 	return 0;
 }
 
+#ifdef CONFIG_ESPRESSIF_WIFI
+#include <arpa/inet.h>
+#include <espressif/esp_wlan.h>
+#include <esp32s3/esp32s3_wifi_adapter.h>
+#include <netutils/netlib.h>
+#include <wireless/wapi.h>
+#include <unistd.h>
+
+extern int openbl_wifi_rc[8];
+extern int openbl_storage_rc[3];
+
+static int openbl_diag_staup(void)
+{
+	printf("adapter init: %d\n", esp_wifi_adapter_init());
+	printf("sta init: %d\n", esp_wlan_sta_initialize());
+	printf("before ifup wlan0\n");
+	int u0 = netlib_ifup("wlan0");
+	printf("ifup wlan0: %d\n", u0);
+	struct in_addr addr;
+	struct in_addr mask;
+	inet_aton("192.168.0.200", &addr);
+	inet_aton("255.255.255.0", &mask);
+	printf("ip: %d mask: %d\n", netlib_set_ipv4addr("wlan0", &addr),
+	       netlib_set_ipv4netmask("wlan0", &mask));
+	return 0;
+}
+
+static int openbl_diag_wifistart(void)
+{
+	printf("adapter init: %d\n", esp_wifi_adapter_init());
+	printf("sta init: %d\n", esp_wlan_sta_initialize());
+	printf("softap init: %d\n", esp_wlan_softap_initialize());
+	printf("before ifup wlan0\n");
+	int u0 = netlib_ifup("wlan0");
+	printf("ifup wlan0: %d\n", u0);
+	printf("before ifup wlan1\n");
+	int u1 = netlib_ifup("wlan1");
+	printf("ifup wlan1: %d\n", u1);
+	return 0;
+}
+
+static int openbl_diag_wifi(void)
+{
+	printf("wifi rc: sta=%d softap=%d sock=%d mode=%d essid=%d ip=%d mask=%d ifup=%d\n",
+	       openbl_wifi_rc[0], openbl_wifi_rc[1], openbl_wifi_rc[2], openbl_wifi_rc[3],
+	       openbl_wifi_rc[4], openbl_wifi_rc[5], openbl_wifi_rc[6], openbl_wifi_rc[7]);
+	return 0;
+}
+#endif
+
 __EXPORT int openbl_diag_main(int argc, char *argv[]);
 
 int openbl_diag_main(int argc, char *argv[])
@@ -84,6 +134,26 @@ int openbl_diag_main(int argc, char *argv[])
 	if (argc == 2 && strcmp(argv[1], "heap") == 0) {
 		return print_heap();
 	}
+
+#ifdef CONFIG_ESPRESSIF_WIFI
+	if (argc == 2 && strcmp(argv[1], "staup") == 0) {
+		return openbl_diag_staup();
+	}
+
+	if (argc == 2 && strcmp(argv[1], "wifistart") == 0) {
+		return openbl_diag_wifistart();
+	}
+
+	if (argc == 2 && strcmp(argv[1], "storage") == 0) {
+		printf("storage rc: spiflash=%d mtd=%d mount=%d\n",
+		       openbl_storage_rc[0], openbl_storage_rc[1], openbl_storage_rc[2]);
+		return 0;
+	}
+
+	if (argc == 2 && strcmp(argv[1], "wifi") == 0) {
+		return openbl_diag_wifi();
+	}
+#endif
 
 	if (argc == 2 && strcmp(argv[1], "time") == 0) {
 		const hrt_abstime start = hrt_absolute_time();
@@ -104,6 +174,6 @@ int openbl_diag_main(int argc, char *argv[])
 		return 0;
 	}
 
-	printf("Usage: openbl_diag {time|whoami|heap}\n");
+	printf("Usage: openbl_diag {time|whoami|heap|wifi}\n");
 	return 1;
 }

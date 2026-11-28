@@ -1,15 +1,15 @@
 {
   "target": "openbl_esp32s3_sensors",
-  "mode": "bench: brushed PWM on 8 GPIOs (LEDC), motor mixer and airframe selection enabled; no arming, no flight",
-  "entry": "0x40378c10",
-  "size": 1229536,
-  "slot_free": 2964768,
-  "app_sha256": "219252a33f7f7c23adf68dfa15b1fcf54ffc173861ca08a8496170bf67e87015",
-  "elf_sha256": "dace515854a4e97d6296d9e393bc11d26da15ef8ccaf50769fcf0760ec764b2f",
+  "mode": "bench: brushed PWM on 8 GPIOs (LEDC), motor mixer and airframe selection, flash parameter store (LittleFS on the params partition), MAVLink on USB CDC and on TEL1 (/dev/ttyS2, UART2); no arming, no flight",
+  "entry": "0x40378c7c",
+  "size": 1257248,
+  "slot_free": 2937056,
+  "app_sha256": "2be54a923ccdab8f2db18bfdabdefac3996a7875af28bd62ed071d8588074f84",
+  "elf_sha256": "29fbf4b5f2a52973acb53c57866bef15f8cbab8d35c4feee2d773d53ba8af4c3",
   "image_header": "ESP32-S3 / DIO / 40 MHz / 16 MiB",
   "image_segments": 5,
-  "image_checksum": "0xb0 (valid)",
-  "image_appended_sha256": "bc0fcf013f01af6c877b48847e9ed6e48043b51fcd8eea9246af47ffef41d4e8 (valid)",
+  "image_checksum": "0x0b (valid)",
+  "image_appended_sha256": "1f493e05ea2f5e5fa58ba601f57ba43dbb83a595869fa9326fb8ef25990d42f7 (valid)",
   "bootloader": {
     "file": "bootloader-16m-qio.bin",
     "size": 22544,
@@ -28,123 +28,123 @@
   },
   "elf_code_verified": {
     "ver_main": {
-      "address": "0x420a2834",
+      "address": "0x420a8ea8",
       "bytes": 816,
-      "sha256": "0bd8641f5fce6dbda27a71fdbfadccab02535c75a5ede19321899de528c89882",
+      "sha256": "d495e927b1f3f70f184b36f3fba872521fd6b99caede44d69909d95f208b8c0c",
       "match": true
     },
     "nsh_main": {
-      "address": "0x42006770",
+      "address": "0x42006640",
       "bytes": 66,
-      "sha256": "620149439534fe7c9b5f82aa07f7088ca096f78dfcc66e570375e1b9feb70d89",
+      "sha256": "6fb84eacbf0eb67456baab571debc7e928d747ceeb047a499bf99c0a3bf47101",
       "match": true
     },
     "sensors_main": {
-      "address": "0x4209fa58",
+      "address": "0x420a60cc",
       "bytes": 17,
       "sha256": "e2cfae84aca790811434f5959c01515001d539609934577b8daae410fe84a35d",
       "match": true
     },
     "ekf2_main": {
-      "address": "0x4204e914",
+      "address": "0x42054e88",
       "bytes": 638,
-      "sha256": "e29cb8b8f3ee0f7a7288b6f5eb9d2182856d7499504c043de82eca3aa1ff695f",
+      "sha256": "899d9c1b9ee7c14850e8f4587fb105527ff6144c6f53e1c7789df13251768993",
       "match": true
     },
     "commander_main": {
-      "address": "0x42032200",
+      "address": "0x42038694",
       "bytes": 17,
       "sha256": "e2cfae84aca790811434f5959c01515001d539609934577b8daae410fe84a35d",
       "match": true
     },
     "mavlink_main": {
-      "address": "0x42080178",
+      "address": "0x42088c84",
       "bytes": 203,
-      "sha256": "82b5a4274ed712be31a5bffb68ce035addd38243cb209664073de55eb2938f9f",
+      "sha256": "d18864b1873daf732586e797d5a49b1b907746363dd47d4f47ec8ea1569f757f",
       "match": true
     },
     "dataman_main": {
-      "address": "0x4203e2cc",
+      "address": "0x420464f4",
       "bytes": 491,
-      "sha256": "1cad8ac2085cc4bb68a0a2246d0c0a561aa239c97c313b000e312aa3251a7028",
+      "sha256": "72400f52d266cb621d7ab9a7787e8f58f7e44f90244310363144881684a5df2f",
       "match": true
     },
     "rc_update_main": {
-      "address": "0x4209e7d4",
+      "address": "0x420a4e48",
       "bytes": 17,
       "sha256": "e2cfae84aca790811434f5959c01515001d539609934577b8daae410fe84a35d",
       "match": true
     },
     "land_detector_main": {
-      "address": "0x42068f98",
+      "address": "0x4206f50c",
       "bytes": 17,
       "sha256": "e2cfae84aca790811434f5959c01515001d539609934577b8daae410fe84a35d",
       "match": true
     },
     "mpu9250_i2c_main": {
-      "address": "0x4202b8e4",
+      "address": "0x42031d78",
       "bytes": 323,
-      "sha256": "17b40bb794b352a72a7aa883fd2498a22d0fd6a781aa3bdba012f2f2f71dc674",
+      "sha256": "edd0494dcb18b34af00257697de7babcdb1f7ffc9050bbfe8b0145f040e4599f",
       "match": true
     },
     "bmp280_main": {
-      "address": "0x42020c18",
+      "address": "0x420270ac",
       "bytes": 227,
-      "sha256": "691a79f9027361cd32dc1251d65a8eaf6bd05cf7575c49bafcb2165408b59a80",
+      "sha256": "36a5f74e4aac96da418722d68a47810ae81c1433f84ae5f5c3eed13cb19bf380",
       "match": true
     },
     "spl06_main": {
-      "address": "0x420215a8",
+      "address": "0x42027a3c",
       "bytes": 227,
-      "sha256": "fbfd402346d47203a975c8597d697870141a15a978f7099cb1c9d6ba03500834",
+      "sha256": "89cef977fbcfe40517d1fc7d7f6172ee5cca89dd1d3aa704b5e41afddb5d05a5",
       "match": true
     },
     "pwm_out_main": {
-      "address": "0x4202d1b4",
+      "address": "0x42033648",
       "bytes": 17,
       "sha256": "e2cfae84aca790811434f5959c01515001d539609934577b8daae410fe84a35d",
       "match": true
     },
     "control_allocator_main": {
-      "address": "0x4203d9bc",
+      "address": "0x42045be4",
       "bytes": 17,
       "sha256": "12468343f121059244aee5e458ae1ab25a61ae25db858f805112ac27210a77bf",
       "match": true
     },
     "load_mon_main": {
-      "address": "0x4206b108",
+      "address": "0x4207167c",
       "bytes": 17,
       "sha256": "e2cfae84aca790811434f5959c01515001d539609934577b8daae410fe84a35d",
       "match": true
     },
     "navigator_main": {
-      "address": "0x4209244c",
+      "address": "0x42098ac0",
       "bytes": 17,
       "sha256": "910fb50cb2c326de56c4b7a8b18f470544df5533b45e0bd88726910b442aa3ea",
       "match": true
     },
     "manual_control_main": {
-      "address": "0x4206c674",
+      "address": "0x42072be8",
       "bytes": 17,
       "sha256": "e2cfae84aca790811434f5959c01515001d539609934577b8daae410fe84a35d",
       "match": true
     },
     "px4_platform_init": {
-      "address": "0x42011d08",
+      "address": "0x42011cc0",
       "bytes": 148,
-      "sha256": "fc6f089b5222120df5120ba88f812b222a6ebf25964f3fc4e98b496f5d812c88",
+      "sha256": "bfaf3f6385880d3344d79368e470ba3cc52184d14475ed34302a3807400aa218",
       "match": true
     },
     "board_app_initialize": {
-      "address": "0x42011a54",
-      "bytes": 27,
-      "sha256": "ef60273046c294d3dff438a29c64714fd0f91f7df7412f57418f8f7dbb512cbb",
+      "address": "0x42011978",
+      "bytes": 176,
+      "sha256": "e53ced1afdc207c5e45c8451a1bd4e71da31166cd7a53b166b21ea831bc6dabd",
       "match": true
     },
     "param_init": {
-      "address": "0x420db4a0",
+      "address": "0x420e1d98",
       "bytes": 107,
-      "sha256": "449ed9754be055a4754819fe222bdf6f052e8834a6f78c17f3188aa9e93fe62a",
+      "sha256": "a3c6723d3b6616ccb860d31d273b5c2f1eddfaeef2d9a9b7ee70cab89b0178f9",
       "match": true
     }
   },
@@ -155,25 +155,58 @@
     "px4_git_branch_label": "openbl-esp32s3-diag1",
     "os": "NuttX 12.10.0",
     "os_git_hash": "75819a38b59a1814a836525f48a95f76153043ee",
-    "build_datetime": "Nov 28 2026 21:36:43",
+    "build_datetime": "Nov 29 2026 04:53:26",
     "build_variant": "sensors",
     "toolchain": "GNU GCC 13.2.0",
     "mcu": "ESP32S3, rev. A"
   },
+  "features_in_this_revision": [
+    {
+      "feature": "Flash parameter store",
+      "detail": "board init calls esp32s3_spiflash_init(), esp32s3_spiflash_alloc_mtdpart(0x410000, 0x40000, false), registers /dev/mtdparams and mounts LittleFS on /mnt/params; param_set_default_file('/mnt/params/params.txt') is set before px4_platform_init(), then param_load_default() and param_control_autosave(true). The whole table is one BSON file.",
+      "verified": "param set MPC_Z_VEL_MAX_UP 2.75, param save, reset -> 2.7500; still 2.7500 after re-flashing the application at 0x10000 (params partition untouched). openbl_diag storage -> spiflash/mtd/mount = 0/0/0."
+    },
+    {
+      "feature": "UART2 as PX4 port TEL1",
+      "detail": "CONFIG_ESP32S3_UART2 with TX=GPIO2, RX=GPIO12, 115200 8N1, no flow control (compile-time pin check in board.h); CONFIG_BOARD_SERIAL_TEL1=/dev/ttyS2 makes PX4 generate SER_TEL1_BAUD and adds TELEM 1 (101) to MAV_x_CONFIG next to GPS 1 (201).",
+      "verified": "/dev/ttyS2 exists; mavlink status shows instance #0 on serial (/dev/ttyS2 @115200) from the default MAV_0_CONFIG=101, and instance #1 as USB CDC; SER_TEL1_BAUD = 115200 (used)."
+    },
+    {
+      "feature": "MAV_0/1/2 serial table in rcS",
+      "detail": "this target does not generate px4's rc.serial, so rcS starts an instance per row: MAV_n_CONFIG 101 -> /dev/ttyS2 with SER_TEL1_BAUD, 201 -> /dev/ttyS1 with SER_GPS1_BAUD, passing MAV_n_MODE / MAV_n_RATE. The USB CDC instance is not part of the table and always starts.",
+      "verified": "MAV_1_CONFIG/MAV_2_CONFIG default 0 with choices 0/101/201; MAV_0_CONFIG = 101 (used); both the TEL1 and USB instances report mode Normal."
+    },
+    {
+      "feature": "Brushed/brushless dual PWM mode and 4099_custom airframe",
+      "detail": "PWM_MAIN_TIM0/TIM1 <= 400 Hz -> 1-2 ms ESC pulses; > 400 Hz (default 16000) -> 0-100 % duty on GPIO1/3/4/5/6/7/8/9. Airframes/4099_custom template plus rcS branch (this work was done in the previous round and ships in this package for the first time).",
+      "verified": "previous bench session: mode switch and 8 outputs exercised; runtime rate changes need a cold boot."
+    }
+  ],
   "fixes_in_this_revision": [
     {
+      "defect": "QGC reported 'firmware is missing parameter SYS_AUTOCONFIG'.",
+      "cause": "PX4 exports only used parameters to a GCS; SYS_AUTOCONFIG was defined in the build but never read, so it was not exported. It is also part of the upstream factory-reset path.",
+      "fix": "rcS reads it with 'param greater SYS_AUTOCONFIG 0' and runs the upstream param reset_all exclusion list when it is 1. Verified: SYS_AUTOCONFIG now appears in the PARAM_VALUE export (812 names including the hash entry)."
+    },
+    {
+      "defect": "CPU load sat near 100 % on the single core.",
+      "cause": "EKF2_PREDICT_US defaulted to 4000 us (250 Hz).",
+      "fix": "rcS sets the default to 20000 us (50 Hz); measured cpuload.load about 0.25 at 45 s with both MAVLink instances running. The attitude rate loop is independent."
+    }
+  ],
+  "previous_fixes_carried_over": [
+    {
       "defect": "Whole system froze 6-7 s after boot whenever load_mon ran.",
-      "cause": "platforms/nuttx/src/px4/common/cpuload.cpp marks a statically reserved task slot valid even when nxsched_get_tcb() returns NULL (this port has idle=0, lpwork=1, nsh_main=2 and no work0, so slot 3 is NULL). LoadMon::stack_usage() then dereferences tasks[3].tcb->pid and the CPU faults; the panic goes to UART0, so the USB link simply went silent.",
-      "fix": "cpuload.cpp only marks a slot valid when it has a TCB; LoadMon.cpp additionally skips a valid slot whose tcb is nullptr."
+      "cause": "cpuload.cpp marked a statically reserved task slot valid even when nxsched_get_tcb() returned NULL (idle=0, lpwork=1, nsh_main=2, no work0); LoadMon::stack_usage() dereferenced tasks[3].tcb->pid.",
+      "fix": "cpuload.cpp marks a slot valid only with a TCB; LoadMon.cpp skips a valid slot whose tcb is nullptr."
     },
     {
-      "defect": "MAVLink parameter protocol (read/list/write) stayed dead for ~20 s after every boot, so a GCS that connects at power-up got no parameter replies.",
-      "cause": "MavlinkReceiver only forwards PARAM_REQUEST_* / PARAM_SET to the parameter manager once Mavlink::boot_complete() is set. The board rcS never called 'mavlink boot_complete' (upstream rcS does), so only the 20 s fallback enabled it.",
-      "fix": "rcS now ends with 'mavlink boot_complete', as in upstream PX4. Parameter list/read/write work from the first heartbeat."
+      "defect": "MAVLink parameter protocol dead for ~20 s after boot.",
+      "fix": "rcS ends with 'mavlink boot_complete' as in upstream PX4."
     },
     {
-      "defect": "USB-CDC transmit path armed one USB packet per byte (WR_DONE per byte), and the polling safety net for the one-shot USB events was coarse.",
-      "fix": "esp32s3_usbserial.c batches up to 64 bytes per WR_DONE, adds a txkick hook, keeps a 10 ms poll for the non-repeating RX/TX events, and uses 1024 B / 512 B software rings so a whole MAVLink frame survives one read()."
+      "defect": "USB-CDC transmit armed one USB packet per byte.",
+      "fix": "esp32s3_usbserial.c batches up to 64 bytes per WR_DONE, adds a txkick hook, keeps a 10 ms poll, and uses 1024 B / 512 B software rings."
     }
   ],
   "hardware_checks_2026_11_28": {
@@ -196,6 +229,16 @@
     "shell": "param show, ver all (Build datetime Nov 28 2026 21:36:43, variant sensors) and load_mon status (running) all answered",
     "telemetry": "90 heartbeats in 90 s, 165,799 bytes, no interruption"
   },
+  "hardware_checks_2026_11_29": {
+    "build": "clean build directory, Build datetime Nov 29 2026 04:53:26, variant sensors; image written alone at 0x10000 over the unchanged 16 MB bootloader/table; esptool verified the written data hash",
+    "storage": "openbl_diag storage = 0/0/0; /mnt/params mounted LittleFS on /dev/mtdparams; ls /dev shows ttyS0, ttyS1, ttyS2, ttyACM0, mtdparams",
+    "parameter_persistence": "param set MPC_Z_VEL_MAX_UP 2.75 -> param save -> reset -> 2.7500; the value survived a full application re-flash (params partition not erased)",
+    "serial_ports": "mavlink status: instance #0 serial (/dev/ttyS2 @115200, 1200 B/s cap from MAV_0_RATE), instance #1 USB CDC (/dev/ttyACM0 @2000000, 100000 B/s cap); both mode Normal. SER_TEL1_BAUD = 115200 used; SER_GPS1_BAUD = 0 (Auto) used; MAV_1_CONFIG/MAV_2_CONFIG default 0 with choices 101/201",
+    "sys_autoconfig": "exported in the PARAM_VALUE list now (812 distinct names incl. hash entry at 45 s session)",
+    "cpu": "cpuload.load about 0.25, ram_usage about 0.53 at 45 s with two MAVLink instances running",
+    "sensors": "listener sensor_accel / sensor_gyro publishing (device_id 2385929, I2C0 0x68, MPU-6050/6500-class), error_count 0",
+    "host_note": "opening the USB-Serial/JTAG CDC from the host resets the chip, so every host session starts with a ~10.5 s boot; QGC on the bench uses mavlink_udp_bridge.py (USB to UDP 14550)"
+  },
   "regression_evidence": {
     "bootloader_flash_mode": {
       "old_v5_bootloader_runtime_qio": "2666.51 us, dt 0.0097 s, 0 missed (delivered 4 MB image)",
@@ -209,15 +252,16 @@
     }
   },
   "notes": [
-    "Build datetime is when version.cpp was compiled in this build directory (Nov 28 2026 21:36:43); the final link that produced this image ran later the same day after the rcS and driver changes, so the hash does not map to that timestamp.",
+    "This image comes from a clean build directory (build time Nov 29 2026 04:53:26), so the embedded Build datetime corresponds to this image.",
     "rcS order matters: dataman start -r first (MAVLink's mission manager reads it synchronously), then a 5 s wait, then mavlink start -d /dev/ttyACM0. Without the wait MAVLink starts but never sends a heartbeat (3 s still failed, 5 s reliable on the bench).",
     "Earlier revisions of this package reported a 'dead host-to-device direction' and 'one host session per power cycle'. The cause was the load_mon NULL-TCB crash (see fixes_in_this_revision): the CPU died 6-7 s after boot while USB control transfers still answered, which looked exactly like a broken link. With the guard in place the same bench link answers shells, parameter reads/writes and telemetry indefinitely. What still holds: after an esptool write or verify the chip can stay in ROM download mode, so power-cycle (or press EN) before judging the application.",
     "MAVLink shell frames: SERIAL_CONTROL device 10 (shell), flags 0x16 (RESPOND|EXCLUSIVE|MULTI). The reliable recent recipe is MAVLink2 with at most 40 data bytes, keeping the whole frame inside the 64-byte USB FIFO; semicolons chain several NSH commands in one frame (NSH line limit 64 bytes).",
     "rcS writes \"OpenblESP32S3 PX4 boot\" to /dev/ttyACM0 just before mavlink start. With the host attached while the board boots, the clean image delivered zero heartbeats on every attempt; the same image with this one write delivered heartbeat and full telemetry. The line is 25 bytes, fits the USB FIFO, and is ignored by MAVLink parsers.",
     "On the host, do not purge the receive pipe: pyserial reset_input_buffer() (PurgeComm PURGE_RXCLEAR) reproducibly silences this CDC link on Windows; open and read without purging.",
-    "Parameters are RAM-only: no parameter backend, every reboot returns to defaults; rcS sets IMU_GYRO_RATEMAX 250 and SYS_AUTOSTART 4001 (param set-default) each boot.",
-    "Airframe selection: SYS_AUTOSTART 4001 quad X (default), 6001 hexa X, 8001 octo X, 11001 hexa coax, 12001 octo coax; the matching airframe script and PWM_MAIN_FUNC1..8 are applied at boot only when the parameter is set.",
-    "No persistent storage: no SD slot, no flash param backend; the params/storage partitions exist in the table but no NuttX MTD driver uses them yet.",
+    "Parameters live in the LittleFS store on the params partition (0x410000, 256 KB) as one BSON file (/mnt/params/params.txt), loaded at boot and saved on change; rcS applies defaults with param set-default (IMU_GYRO_RATEMAX 250, EKF2_PREDICT_US 20000, SER_TEL1_BAUD 115200, SYS_AUTOSTART 4001, PWM_MAIN_TIM0/TIM1 16000) and saved values take precedence. Flashing the application alone does not erase the partition.",
+    "Airframe selection: SYS_AUTOSTART 4001 quad X (default), 6001 hexa X, 8001 octo X, 11001 hexa coax, 12001 octo coax, 4099 custom; the matching airframe script and PWM_MAIN_FUNC1..8 are applied at boot, and the selection now persists once saved.",
+    "SYS_AUTOCONFIG=1 (set from a GCS, saved, then reboot) runs param reset_all with the upstream exclusion list (airframe, param version, RC*/CAL_*, flight modes, flight counters). Reading it in rcS also marks the parameter used, which is what removes QGC's missing-parameter warning.",
+    "MAV_n_CONFIG rows are honoured by this board's rcS, not by a generated rc.serial: 0 disabled, 101 TELEM 1 (/dev/ttyS2), 201 GPS 1 (/dev/ttyS1). A port can serve only one function; two rows on the same device make the second 'mavlink start' log 'already running'.",
     "Compass is on the I2C bus used by the IMU/barometer (not fitted on this bench board); no CAN transceiver, no OSD/camera interface.",
     "top (and print_load) were observed to stall after the third task entry on the earlier images; this revision did not re-check top and uses 'load_mon status' for CPU/RAM load.",
     "PSRAM stays disabled in the shipped build (8 MB common heap costs ~2x EKF time).",

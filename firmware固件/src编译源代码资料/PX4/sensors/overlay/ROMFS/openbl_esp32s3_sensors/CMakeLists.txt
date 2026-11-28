@@ -10,6 +10,7 @@ px4_add_romfs_files(
 	init.d/rc.mc_apps
 	init.d/rc.vehicle_setup
 	init.d/airframes/4001_quad_x
+	init.d/airframes/4099_custom
 	init.d/airframes/6001_hexa_x
 	init.d/airframes/8001_octo_x
 	init.d/airframes/11001_hexa_cox

@@ -115,7 +115,7 @@ add_custom_command(
 
 
 set(romfs_copy_stamp ${CMAKE_CURRENT_BINARY_DIR}/romfs_copy.stamp)
-if(PX4_CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors)$")
+if(PX4_CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors|wifi)$")
     # Only this reviewed rcS is shipped; do not generate flight/serial scripts.
     add_custom_command(OUTPUT ${romfs_copy_stamp}
         COMMAND ${CMAKE_COMMAND} -E tar xf ${romfs_tar_file}
@@ -330,7 +330,7 @@ add_custom_command(OUTPUT romfs_extras.stamp
 	COMMENT "ROMFS: copying extras"
 	)
 
-if(PX4_CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors)$")
+if(PX4_CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors|wifi)$")
     add_custom_target(romfs_gen_files_target DEPENDS ${romfs_copy_stamp} romfs_extras.stamp)
 else()
 add_custom_target(romfs_gen_files_target
@@ -422,7 +422,7 @@ endif()
 # shellcheck
 find_program(SHELLCHECK_PATH shellcheck)
 
-if(SHELLCHECK_PATH AND NOT PX4_CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors)$")
+if(SHELLCHECK_PATH AND NOT PX4_CONFIG MATCHES "^openbl_esp32s3_(diag|gcs|sensors|wifi)$")
 
 	# TODO: fix SC2086, SC2166
 	add_custom_target(shellcheck
