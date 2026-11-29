@@ -1,15 +1,15 @@
 {
   "target": "openbl_esp32s3_sensors",
-  "mode": "bench: brushed PWM on 8 GPIOs (LEDC), motor mixer and airframe selection, flash parameter store (LittleFS on the params partition), MAVLink on USB CDC, on TEL1 (/dev/ttyS2, UART2) and optionally on UART0 as TEL2 (102, handed over from the NSH console); no arming, no flight",
-  "entry": "0x40378c7c",
-  "size": 1257248,
-  "slot_free": 2937056,
-  "app_sha256": "a60036f81ef98be9683d1db2d21f15699cfda96af91b4ff0ff98460e1fff5cca",
-  "elf_sha256": "ec2146c705e89cd04d2c941ccefd64132e8d9d28f8f68f2519d238efb3afb59e",
+  "mode": "bench: dual-core SMP (CONFIG_SMP, 2 CPUs), brushed PWM on 8 GPIOs (LEDC), motor mixer and airframe selection, flash parameter store (LittleFS on the params partition), MAVLink on USB CDC, on TEL1 (/dev/ttyS2, UART2) and optionally on UART0 as TEL2 (102, handed over from the NSH console); no arming, no flight",
+  "entry": "0x40378d20",
+  "size": 1264368,
+  "slot_free": 2929936,
+  "app_sha256": "c87dcaec65a247b8040d04899d0f16b868fb18f03cc0b25fde899576d893166f",
+  "elf_sha256": "1daf6ec3814cd42c215fb980460079e62c47f9f22ef035a9721e692ea81ad17b",
   "image_header": "ESP32-S3 / DIO / 40 MHz / 16 MiB",
   "image_segments": 5,
-  "image_checksum": "0x80 (valid)",
-  "image_appended_sha256": "5b0a8c5964778ffef1506cdc4e502237be2e7501865e3aa5c96785583be217ad (valid)",
+  "image_checksum": "0xd8 (valid)",
+  "image_appended_sha256": "2bffd8c96201483e60e87e78de01baabde0bd2cbddaf55817854ea488a83f92e (valid)",
   "bootloader": {
     "file": "bootloader-16m-qio.bin",
     "size": 22544,
@@ -28,123 +28,123 @@
   },
   "elf_code_verified": {
     "ver_main": {
-      "address": "0x420a8ea8",
+      "address": "0x420aa90c",
       "bytes": 816,
-      "sha256": "d495e927b1f3f70f184b36f3fba872521fd6b99caede44d69909d95f208b8c0c",
+      "sha256": "5c0e202a0d07bd2a7e87bdc124ca59a6fc2a60ed4a01e340023baf0ac93999bc",
       "match": true
     },
     "nsh_main": {
-      "address": "0x42006640",
+      "address": "0x42007410",
       "bytes": 66,
-      "sha256": "6fb84eacbf0eb67456baab571debc7e928d747ceeb047a499bf99c0a3bf47101",
+      "sha256": "e3bec4d0f2890ce593b4848b41303ba23c93732cd37a0541a73c38ddf7976b5f",
       "match": true
     },
     "sensors_main": {
-      "address": "0x420a60cc",
+      "address": "0x420a7b30",
       "bytes": 17,
       "sha256": "e2cfae84aca790811434f5959c01515001d539609934577b8daae410fe84a35d",
       "match": true
     },
     "ekf2_main": {
-      "address": "0x42054e88",
+      "address": "0x420566e8",
       "bytes": 638,
-      "sha256": "899d9c1b9ee7c14850e8f4587fb105527ff6144c6f53e1c7789df13251768993",
+      "sha256": "a28976f58bd703607bb3d91ad6b636fe8d6aeb237932dfc36a6f26d1d39dda57",
       "match": true
     },
     "commander_main": {
-      "address": "0x42038694",
+      "address": "0x4203a034",
       "bytes": 17,
       "sha256": "e2cfae84aca790811434f5959c01515001d539609934577b8daae410fe84a35d",
       "match": true
     },
     "mavlink_main": {
-      "address": "0x42088c84",
+      "address": "0x4208a6e8",
       "bytes": 203,
-      "sha256": "d18864b1873daf732586e797d5a49b1b907746363dd47d4f47ec8ea1569f757f",
+      "sha256": "8833bde2639574e7e08ef2fe61892b51eae5b1918d8ac132a4c346e517bcbf02",
       "match": true
     },
     "dataman_main": {
-      "address": "0x420464f4",
+      "address": "0x42047d54",
       "bytes": 491,
-      "sha256": "72400f52d266cb621d7ab9a7787e8f58f7e44f90244310363144881684a5df2f",
+      "sha256": "f81cdc8b3fd74aa3bbaeb8808ea464e28799ef2277f5947ccfb93cee391f2cda",
       "match": true
     },
     "rc_update_main": {
-      "address": "0x420a4e48",
+      "address": "0x420a68ac",
       "bytes": 17,
       "sha256": "e2cfae84aca790811434f5959c01515001d539609934577b8daae410fe84a35d",
       "match": true
     },
     "land_detector_main": {
-      "address": "0x4206f50c",
+      "address": "0x42070d6c",
       "bytes": 17,
       "sha256": "e2cfae84aca790811434f5959c01515001d539609934577b8daae410fe84a35d",
       "match": true
     },
     "mpu9250_i2c_main": {
-      "address": "0x42031d78",
+      "address": "0x42033710",
       "bytes": 323,
-      "sha256": "edd0494dcb18b34af00257697de7babcdb1f7ffc9050bbfe8b0145f040e4599f",
+      "sha256": "7bcc631b2406d05f7b1234ff3c7fc3510968f53d9172a4ac8e1e2cc4dd1c5e1e",
       "match": true
     },
     "bmp280_main": {
-      "address": "0x420270ac",
+      "address": "0x42028a44",
       "bytes": 227,
-      "sha256": "36a5f74e4aac96da418722d68a47810ae81c1433f84ae5f5c3eed13cb19bf380",
+      "sha256": "ea2f518fc74655d91faf8e6be03dd88c3626826fe3b6f5c22d50ef76790548ae",
       "match": true
     },
     "spl06_main": {
-      "address": "0x42027a3c",
+      "address": "0x420293d4",
       "bytes": 227,
-      "sha256": "89cef977fbcfe40517d1fc7d7f6172ee5cca89dd1d3aa704b5e41afddb5d05a5",
+      "sha256": "5034c7cadcbe7a43710bf9710a1f5ee173461706b9e4e5b717d2f4b45215b32f",
       "match": true
     },
     "pwm_out_main": {
-      "address": "0x42033648",
+      "address": "0x42034fe8",
       "bytes": 17,
       "sha256": "e2cfae84aca790811434f5959c01515001d539609934577b8daae410fe84a35d",
       "match": true
     },
     "control_allocator_main": {
-      "address": "0x42045be4",
+      "address": "0x42047444",
       "bytes": 17,
       "sha256": "12468343f121059244aee5e458ae1ab25a61ae25db858f805112ac27210a77bf",
       "match": true
     },
     "load_mon_main": {
-      "address": "0x4207167c",
+      "address": "0x42072f08",
       "bytes": 17,
       "sha256": "e2cfae84aca790811434f5959c01515001d539609934577b8daae410fe84a35d",
       "match": true
     },
     "navigator_main": {
-      "address": "0x42098ac0",
+      "address": "0x4209a524",
       "bytes": 17,
       "sha256": "910fb50cb2c326de56c4b7a8b18f470544df5533b45e0bd88726910b442aa3ea",
       "match": true
     },
     "manual_control_main": {
-      "address": "0x42072be8",
+      "address": "0x42074474",
       "bytes": 17,
       "sha256": "e2cfae84aca790811434f5959c01515001d539609934577b8daae410fe84a35d",
       "match": true
     },
     "px4_platform_init": {
-      "address": "0x42011cc0",
+      "address": "0x42012e8c",
       "bytes": 148,
-      "sha256": "bfaf3f6385880d3344d79368e470ba3cc52184d14475ed34302a3807400aa218",
+      "sha256": "45e14f7a590e774d92a01e96bd97abc2278017afce0e94ad9274645d3b45e64b",
       "match": true
     },
     "board_app_initialize": {
-      "address": "0x42011978",
+      "address": "0x42012ae4",
       "bytes": 176,
-      "sha256": "e53ced1afdc207c5e45c8451a1bd4e71da31166cd7a53b166b21ea831bc6dabd",
+      "sha256": "654e2567b52a9c112b634a015243151b51a25e816bae920404ee9514dbccd987",
       "match": true
     },
     "param_init": {
-      "address": "0x420e1d98",
+      "address": "0x420e3a48",
       "bytes": 107,
-      "sha256": "a3c6723d3b6616ccb860d31d273b5c2f1eddfaeef2d9a9b7ee70cab89b0178f9",
+      "sha256": "89ef88db5bf3073c488582caabbd5d60b60d41adacdf6ddaeb78969e56b8e42a",
       "match": true
     }
   },
@@ -155,12 +155,17 @@
     "px4_git_branch_label": "openbl-esp32s3-diag1",
     "os": "NuttX 12.10.0",
     "os_git_hash": "75819a38b59a1814a836525f48a95f76153043ee",
-    "build_datetime": "Nov 29 2026 10:53:38",
+    "build_datetime": "Nov 29 2026 14:31:09",
     "build_variant": "sensors",
     "toolchain": "GNU GCC 13.2.0",
     "mcu": "ESP32S3, rev. A"
   },
   "features_in_this_revision": [
+    {
+      "feature": "Dual-core SMP",
+      "detail": "sensors defconfig enables CONFIG_SMP=y and CONFIG_SMP_NCPUS=2. PX4 adaptations required by NuttX SMP: print_load.cpp handles TSTATE_TASK_ASSIGNED; cpuload.cpp treats every idle task (pid < NCPUS) as idle, folds each CPU's idle runtime into tasks[0] and provides the six SMP scheduler-note hooks; LoadMon.cpp uses hrt_absolute_time() and normalises by NCPUS; print_load percentages are normalised by NCPUS. openbl_diag cpu dumps the per-CPU idle accumulators.",
+      "verified": "ps shows CPU0/CPU1 IDLE and tasks on both cores; a 90 s acceptance (91 heartbeats, 804 PARAM_VALUE, reads/writes, 3 NSH commands, load_mon) and a 152 s session pass. Real load measured with the per-CPU idle counters and top: both cores ~85 % busy with EKF/controllers (top: wq:INS0 48 %, wq:nav_and_controllers 34 %, wq:rate_ctrl 27 %); `ekf2 stop` drops cpuload to ~0.1. The cpuload topic on this port is only a relative indicator (the earlier single-idle accounting under-reported load)."
+    },
     {
       "feature": "Flash parameter store",
       "detail": "board init calls esp32s3_spiflash_init(), esp32s3_spiflash_alloc_mtdpart(0x410000, 0x40000, false), registers /dev/mtdparams and mounts LittleFS on /mnt/params; param_set_default_file('/mnt/params/params.txt') is set before px4_platform_init(), then param_load_default() and param_control_autosave(true). The whole table is one BSON file.",
@@ -235,6 +240,7 @@
     "telemetry": "90 heartbeats in 90 s, 165,799 bytes, no interruption"
   },
   "hardware_checks_2026_11_29": {
+    "smp": "boots with CPU0/CPU1 IDLE; ps shows tasks on both cores; MAVLink on /dev/ttyS2 and /dev/ttyACM0; log_mon stable; 152 s session with 121 heartbeats and param read/write passes",
     "build": "clean build directory, Build datetime Nov 29 2026 04:53:26, variant sensors; image written alone at 0x10000 over the unchanged 16 MB bootloader/table; esptool verified the written data hash",
     "storage": "openbl_diag storage = 0/0/0; /mnt/params mounted LittleFS on /dev/mtdparams; ls /dev shows ttyS0, ttyS1, ttyS2, ttyACM0, mtdparams",
     "parameter_persistence": "param set MPC_Z_VEL_MAX_UP 2.75 -> param save -> reset -> 2.7500; the value survived a full application re-flash (params partition not erased)",

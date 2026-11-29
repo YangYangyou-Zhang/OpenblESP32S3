@@ -60,6 +60,18 @@ __EXPORT struct system_load_s system_load;
 
 static px4::atomic_int cpuload_monitor_all_count{0};
 
+#ifdef CONFIG_SMP
+/* One idle task per CPU (pid == cpu). PX4 keeps the CPU load in tasks[0] as
+ * the sum of all idle runtimes, because the load monitor only reads slot 0.
+ */
+static hrt_abstime g_idle_start[CONFIG_SMP_NCPUS];
+
+/* Diagnostics: per-CPU idle accumulation and note counts (openbl_diag cpu). */
+__EXPORT uint64_t g_openbl_idle_acc[CONFIG_SMP_NCPUS];
+__EXPORT uint32_t g_openbl_idle_resume[CONFIG_SMP_NCPUS];
+__EXPORT uint32_t g_openbl_idle_suspend[CONFIG_SMP_NCPUS];
+#endif
+
 void cpuload_monitor_start()
 {
 	if (cpuload_monitor_all_count.fetch_add(1) == 0) {
@@ -168,14 +180,30 @@ void sched_note_stop(FAR struct tcb_s *tcb)
 void sched_note_suspend(FAR struct tcb_s *tcb)
 {
 	if (system_load.initialized) {
+#ifdef CONFIG_SMP
+		if (tcb->pid < CONFIG_SMP_NCPUS) {
+			/* Idle task of this CPU: accumulate its run time into slot 0. */
+			g_openbl_idle_suspend[tcb->pid]++;
+
+			if (g_idle_start[tcb->pid] != 0) {
+				const hrt_abstime idle = hrt_elapsed_time(&g_idle_start[tcb->pid]);
+				system_load.tasks[0].total_runtime += idle;
+				g_openbl_idle_acc[tcb->pid] += idle;
+			}
+
+			hrt_store_absolute_time(&system_load.tasks[0].curr_start_time);
+			return;
+		}
+
+#else
 		if (tcb->pid == 0) {
 			system_load.tasks[0].total_runtime += hrt_elapsed_time(&system_load.tasks[0].curr_start_time);
 			return;
+		}
 
-		} else {
-			if (cpuload_monitor_all_count.load() == 0) {
-				return;
-			}
+#endif
+		if (cpuload_monitor_all_count.load() == 0) {
+			return;
 		}
 
 		for (auto &task : system_load.tasks) {
@@ -197,14 +225,24 @@ void sched_note_suspend(FAR struct tcb_s *tcb)
 void sched_note_resume(FAR struct tcb_s *tcb)
 {
 	if (system_load.initialized) {
+#ifdef CONFIG_SMP
+		if (tcb->pid < CONFIG_SMP_NCPUS) {
+			/* Idle task of this CPU resumes: start its run-time clock. */
+			g_openbl_idle_resume[tcb->pid]++;
+			hrt_store_absolute_time(&g_idle_start[tcb->pid]);
+			hrt_store_absolute_time(&system_load.tasks[0].curr_start_time);
+			return;
+		}
+
+#else
 		if (tcb->pid == 0) {
 			hrt_store_absolute_time(&system_load.tasks[0].curr_start_time);
 			return;
+		}
 
-		} else {
-			if (cpuload_monitor_all_count.load() == 0) {
-				return;
-			}
+#endif
+		if (cpuload_monitor_all_count.load() == 0) {
+			return;
 		}
 
 		for (auto &task : system_load.tasks) {
@@ -221,6 +259,46 @@ void sched_note_resume(FAR struct tcb_s *tcb)
 	sysview_sched_note_resume(tcb);
 #endif
 }
+
+#ifdef CONFIG_SMP
+/* NuttX calls these scheduler notes when a CPU is brought up or paused.
+ * PX4 owns the sched_note_* definitions for this port (they drive the load
+ * accounting above), so the SMP-only hooks have to exist as well; the load
+ * monitor does not need them.
+ */
+void sched_note_cpu_start(FAR struct tcb_s *tcb, int cpu)
+{
+	UNUSED(tcb);
+	UNUSED(cpu);
+}
+
+void sched_note_cpu_started(FAR struct tcb_s *tcb)
+{
+	UNUSED(tcb);
+}
+
+void sched_note_cpu_pause(FAR struct tcb_s *tcb, int cpu)
+{
+	UNUSED(tcb);
+	UNUSED(cpu);
+}
+
+void sched_note_cpu_paused(FAR struct tcb_s *tcb)
+{
+	UNUSED(tcb);
+}
+
+void sched_note_cpu_resume(FAR struct tcb_s *tcb, int cpu)
+{
+	UNUSED(tcb);
+	UNUSED(cpu);
+}
+
+void sched_note_cpu_resumed(FAR struct tcb_s *tcb)
+{
+	UNUSED(tcb);
+}
+#endif /* CONFIG_SMP */
 
 #ifdef CONFIG_SEGGER_SYSVIEW
 

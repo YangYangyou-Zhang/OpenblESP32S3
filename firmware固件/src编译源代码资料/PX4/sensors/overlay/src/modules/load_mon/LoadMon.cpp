@@ -149,7 +149,7 @@ void LoadMon::cpuload()
 	}
 
 	irqstate_t irqstate = enter_critical_section();
-	const hrt_abstime now = system_load.tasks[0].curr_start_time;
+	const hrt_abstime now = hrt_absolute_time();
 	const hrt_abstime total_runtime = system_load.tasks[0].total_runtime;
 	leave_critical_section(irqstate);
 
@@ -228,7 +228,11 @@ void LoadMon::cpuload()
 	// get ram usage
 	struct mallinfo mem = mallinfo();
 	cpuload.ram_usage = (float)mem.uordblks / mem.arena;
+#ifdef CONFIG_SMP
+	cpuload.load = 1.f - interval_idletime / (interval * CONFIG_SMP_NCPUS);
+#else
 	cpuload.load = 1.f - interval_idletime / interval;
+#endif
 #elif defined(__PX4_QURT)
 	cpuload.ram_usage = 0.0f;
 	cpuload.load = px4muorb_get_cpu_load() / 100.0f;

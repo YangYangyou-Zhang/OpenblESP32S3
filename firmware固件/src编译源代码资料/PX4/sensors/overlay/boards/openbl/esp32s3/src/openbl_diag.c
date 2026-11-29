@@ -9,7 +9,9 @@
 #include <malloc.h>
 #include <nuttx/i2c/i2c_master.h>
 #include <nuttx/mm/mm.h>
+#include <nuttx/sched.h>
 #include <stdio.h>
+#include <stdbool.h>
 #include <string.h>
 
 /* Not a sensor driver: no scans, retries, general calls or sensor register
@@ -123,12 +125,77 @@ static int openbl_diag_wifi(void)
 }
 #endif
 
+#ifndef CONFIG_FS_PROCFS_MAX_TASKS
+#  define CONFIG_FS_PROCFS_MAX_TASKS 64
+#endif
+
+/* Mirror of px4_platform/cpuload.h struct system_load_s (C++-only data
+ * members) so this C command can dump the load slots directly.
+ */
+struct openbl_sysload_taskinfo
+{
+  uint64_t total_runtime;
+  uint64_t curr_start_time;
+  struct tcb_s *tcb;
+  bool valid;
+};
+
+struct openbl_sysload
+{
+  uint64_t start_time;
+  struct openbl_sysload_taskinfo tasks[CONFIG_FS_PROCFS_MAX_TASKS];
+  int total_count;
+  int running_count;
+  bool initialized;
+};
+
+extern struct openbl_sysload system_load;
+
+#ifdef CONFIG_SMP
+extern uint64_t g_openbl_idle_acc[CONFIG_SMP_NCPUS];
+extern uint32_t g_openbl_idle_resume[CONFIG_SMP_NCPUS];
+extern uint32_t g_openbl_idle_suspend[CONFIG_SMP_NCPUS];
+#endif
+
+static int print_cpu(void)
+{
+  printf("initialized=%d total_count=%d start=%llu\n",
+         (int)system_load.initialized, system_load.total_count,
+         (unsigned long long)system_load.start_time);
+
+  for (int i = 0; i < 8; i++)
+    {
+      const struct openbl_sysload_taskinfo *t = &system_load.tasks[i];
+
+      printf("[%d] valid=%d pid=%d total=%llu curr=%llu\n", i, (int)t->valid,
+             t->tcb != NULL ? (int)t->tcb->pid : -1,
+             (unsigned long long)t->total_runtime,
+             (unsigned long long)t->curr_start_time);
+    }
+
+#ifdef CONFIG_SMP
+  for (int c = 0; c < CONFIG_SMP_NCPUS; c++)
+    {
+      printf("idle cpu%d acc=%llu resume=%u suspend=%u\n", c,
+             (unsigned long long)g_openbl_idle_acc[c],
+             (unsigned)g_openbl_idle_resume[c],
+             (unsigned)g_openbl_idle_suspend[c]);
+    }
+#endif
+
+  return 0;
+}
+
 __EXPORT int openbl_diag_main(int argc, char *argv[]);
 
 int openbl_diag_main(int argc, char *argv[])
 {
 	if (argc == 2 && strcmp(argv[1], "whoami") == 0) {
 		return read_whoami();
+	}
+
+	if (argc == 2 && strcmp(argv[1], "cpu") == 0) {
+		return print_cpu();
 	}
 
 	if (argc == 2 && strcmp(argv[1], "heap") == 0) {

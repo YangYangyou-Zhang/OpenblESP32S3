@@ -36,6 +36,7 @@
 #include <nuttx/board.h>
 #include <pthread.h>
 #include <unistd.h>
+#include <syslog.h>
 #include <px4_platform_common/init.h>
 #include <lib/parameters/param.h>
 #include <sys/mount.h>
@@ -44,6 +45,7 @@
 #include <nuttx/mtd/mtd.h>
 #include <esp32s3_spiflash.h>
 #include <esp32s3_spiflash_mtd.h>
+#include <esp32s3_rt_timer.h>
 
 #ifdef CONFIG_ESPRESSIF_WIFI
 #  include <syslog.h>
@@ -151,6 +153,23 @@ int board_app_initialize(uintptr_t arg)
 	}
 #endif
 #endif
+#ifdef CONFIG_ESP32S3_RT_TIMER
+	/* Systimer unit 1 backend for esp_timer (used by PHY/Wi-Fi). Upstream NuttX
+	 * boards initialise it in board bring-up; without it the first esp_timer
+	 * start spins forever in rt_timer_getcounter() with interrupts disabled.
+	 */
+	static bool rt_timer_started;
+
+	if (!rt_timer_started) {
+		rt_timer_started = true;
+		const int rv = esp32s3_rt_timer_init();
+
+		if (rv < 0) {
+			syslog(LOG_ERR, "Failed to initialize RT timer: %d\n", rv);
+		}
+	}
+#endif
+
 	/* Starting another NSH calls BOARDIOC_INIT again. HRT must own timer 0 once. */
 	const int err = pthread_once(&init_once, start_px4);
 	return err == 0 ? init_result : -err;
