@@ -24,7 +24,7 @@
 - **参数持久化（已实板验证）：** 在 16 MB 分区表的 `params` 分区（`0x410000`，256 KB）上挂 LittleFS，PX4 参数整表存为一个文件 `params.txt`（`param_set_default_file` + `param_load_default`，开机自动加载、修改自动保存）。实测：`param set MPC_Z_VEL_MAX_UP 2.75` → `param save` → 复位 → 读回 `2.7500`；应用重刷后仍保留。机架 `SYS_AUTOSTART`、传感器校准等参数因此可跨重启保留。
 - **PWM 双模式：** `PWM_MAIN_TIM0/TIM1` 选择输出模式——50/100/200/400 Hz 为 1–2 ms 电调脉冲（无刷），>400 Hz（默认 16000）为 0–100% 占空比（有刷直驱），8 路 GPIO1/3/4/5/6/7/8/9 共用同一映射。运行期改频率需冷启动。
 - **机架与自定义混控：** `airframes/4099_custom` 模板与 rcS 分支；`SYS_AUTOSTART`（4001/6001/8001/11001/12001/4099）等参数保存后持久。
-- **串口与 MAVLink 实例：** UART2 作为 PX4 串口 TEL1（`/dev/ttyS2`，TX=GPIO2 / RX=GPIO12，115200 8N1）。rcS 按 `MAV_0/1/2_CONFIG` 起实例（0 关闭、101 TELEM 1、201 GPS 1），地面站“串口”页可以配置实例与波特率，GPS 口（`SER_GPS1_BAUD`）同样可调。默认 `MAV_0_CONFIG=101`，上电即有一路 MAVLink 跑在 TEL1 上；USB CDC 实例独立、始终运行。
+- **串口与 MAVLink 实例：** UART2 作为 PX4 串口 TEL1（`/dev/ttyS2`，TX=GPIO2 / RX=GPIO12，115200 8N1）；UART0 也可选为 TEL2（`MAV_x_CONFIG=102`），选中时 rcS 在启动末尾启动实例并结束 NSH 控制台会话、把串口让出来（默认不选，控制台照旧）。rcS 按 `MAV_0/1/2_CONFIG` 起实例（0 关闭、101 TELEM 1、102 TELEM 2 = UART0、201 GPS 1），地面站“串口”页可以配置实例与波特率，GPS 口（`SER_GPS1_BAUD`）同样可调。默认 `MAV_0_CONFIG=101`，上电即有一路 MAVLink 跑在 TEL1 上；USB CDC 实例独立、始终运行。
 - **`SYS_AUTOCONFIG`：** rcS 现在会读取它，因此该参数会导出给 QGC（“缺少参数”告警消失）；置 1 并重启时执行上游的 `param reset_all`（保留校准与机架）。
 - **CPU：** EKF 预测频率默认 50 Hz（`EKF2_PREDICT_US 20000`），两个 MAVLink 实例同时运行时实测负载约 25%（250 Hz 时约 100%）。
 - **WiFi（进行中，暂停，不在本包内）：** NuttX 12.10 的 ESP32-S3 WiFi 端口可与 HAL 二进制库编译链接，`wlan0` 网卡注册、静态 IP、`wapi show` 均正常；但发起关联（STA）或启动 SoftAP 时，供应商库内部会 100% 占用 CPU 不返回。已排除 PHY 使能、网卡注册、WAPI 工具与 IP 配置，判断为该 NuttX 端口与 HAL 5.1.c 供应商库的兼容性问题，后续需对齐 HAL 版本或改用外挂 WiFi 模块。AP 模式问题同上。

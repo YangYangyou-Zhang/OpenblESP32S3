@@ -122,3 +122,19 @@ pwm_out start
 navigator start
 load_mon start
 mavlink boot_complete
+param set-default SER_TEL2_BAUD 115200
+if param compare MAV_0_CONFIG 102
+then
+mavlink start -d /dev/ttyS0 -b p:SER_TEL2_BAUD -m p:MAV_0_MODE -r p:MAV_0_RATE -x
+exit
+fi
+if param compare MAV_1_CONFIG 102
+then
+mavlink start -d /dev/ttyS0 -b p:SER_TEL2_BAUD -m p:MAV_1_MODE -r p:MAV_1_RATE -x
+exit
+fi
+if param compare MAV_2_CONFIG 102
+then
+mavlink start -d /dev/ttyS0 -b p:SER_TEL2_BAUD -m p:MAV_2_MODE -r p:MAV_2_RATE -x
+exit
+fi

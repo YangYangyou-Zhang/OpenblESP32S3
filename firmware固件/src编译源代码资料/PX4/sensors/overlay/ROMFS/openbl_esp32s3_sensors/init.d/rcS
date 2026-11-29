@@ -209,3 +209,30 @@ load_mon start
 # Boot is complete, inform MAVLink app(s) that the system is now fully up and running.
 #
 mavlink boot_complete
+
+# UART0 is the NSH console. Selecting TELEM 2 (102) on a MAVLink row hands
+# UART0 to MAVLink: the instance starts here, last, and the console session
+# then exits so the shell stops reading /dev/ttyS0. After that the local
+# serial shell is gone - use QGC's MAVLink Console (SERIAL_CONTROL) over a
+# working link instead. Put the row back to 0/101/201 and reboot to restore
+# the console. Text the kernel still prints (panic, syslog) shares UART0 with
+# MAVLink; parsers resync around it.
+param set-default SER_TEL2_BAUD 115200
+
+if param compare MAV_0_CONFIG 102
+then
+	mavlink start -d /dev/ttyS0 -b p:SER_TEL2_BAUD -m p:MAV_0_MODE -r p:MAV_0_RATE -x
+	exit
+fi
+
+if param compare MAV_1_CONFIG 102
+then
+	mavlink start -d /dev/ttyS0 -b p:SER_TEL2_BAUD -m p:MAV_1_MODE -r p:MAV_1_RATE -x
+	exit
+fi
+
+if param compare MAV_2_CONFIG 102
+then
+	mavlink start -d /dev/ttyS0 -b p:SER_TEL2_BAUD -m p:MAV_2_MODE -r p:MAV_2_RATE -x
+	exit
+fi

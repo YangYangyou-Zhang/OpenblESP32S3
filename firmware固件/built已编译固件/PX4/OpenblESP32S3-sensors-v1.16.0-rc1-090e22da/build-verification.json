@@ -1,15 +1,15 @@
 {
   "target": "openbl_esp32s3_sensors",
-  "mode": "bench: brushed PWM on 8 GPIOs (LEDC), motor mixer and airframe selection, flash parameter store (LittleFS on the params partition), MAVLink on USB CDC and on TEL1 (/dev/ttyS2, UART2); no arming, no flight",
+  "mode": "bench: brushed PWM on 8 GPIOs (LEDC), motor mixer and airframe selection, flash parameter store (LittleFS on the params partition), MAVLink on USB CDC, on TEL1 (/dev/ttyS2, UART2) and optionally on UART0 as TEL2 (102, handed over from the NSH console); no arming, no flight",
   "entry": "0x40378c7c",
   "size": 1257248,
   "slot_free": 2937056,
-  "app_sha256": "2be54a923ccdab8f2db18bfdabdefac3996a7875af28bd62ed071d8588074f84",
-  "elf_sha256": "29fbf4b5f2a52973acb53c57866bef15f8cbab8d35c4feee2d773d53ba8af4c3",
+  "app_sha256": "a60036f81ef98be9683d1db2d21f15699cfda96af91b4ff0ff98460e1fff5cca",
+  "elf_sha256": "ec2146c705e89cd04d2c941ccefd64132e8d9d28f8f68f2519d238efb3afb59e",
   "image_header": "ESP32-S3 / DIO / 40 MHz / 16 MiB",
   "image_segments": 5,
-  "image_checksum": "0x0b (valid)",
-  "image_appended_sha256": "1f493e05ea2f5e5fa58ba601f57ba43dbb83a595869fa9326fb8ef25990d42f7 (valid)",
+  "image_checksum": "0x80 (valid)",
+  "image_appended_sha256": "5b0a8c5964778ffef1506cdc4e502237be2e7501865e3aa5c96785583be217ad (valid)",
   "bootloader": {
     "file": "bootloader-16m-qio.bin",
     "size": 22544,
@@ -155,7 +155,7 @@
     "px4_git_branch_label": "openbl-esp32s3-diag1",
     "os": "NuttX 12.10.0",
     "os_git_hash": "75819a38b59a1814a836525f48a95f76153043ee",
-    "build_datetime": "Nov 29 2026 04:53:26",
+    "build_datetime": "Nov 29 2026 10:53:38",
     "build_variant": "sensors",
     "toolchain": "GNU GCC 13.2.0",
     "mcu": "ESP32S3, rev. A"
@@ -170,6 +170,11 @@
       "feature": "UART2 as PX4 port TEL1",
       "detail": "CONFIG_ESP32S3_UART2 with TX=GPIO2, RX=GPIO12, 115200 8N1, no flow control (compile-time pin check in board.h); CONFIG_BOARD_SERIAL_TEL1=/dev/ttyS2 makes PX4 generate SER_TEL1_BAUD and adds TELEM 1 (101) to MAV_x_CONFIG next to GPS 1 (201).",
       "verified": "/dev/ttyS2 exists; mavlink status shows instance #0 on serial (/dev/ttyS2 @115200) from the default MAV_0_CONFIG=101, and instance #1 as USB CDC; SER_TEL1_BAUD = 115200 (used)."
+    },
+    {
+      "feature": "UART0 as optional TEL2 (console handover)",
+      "detail": "CONFIG_BOARD_SERIAL_TEL2=/dev/ttyS0 adds 102 (TELEM 2) to MAV_x_CONFIG and generates SER_TEL2_BAUD (rcS defaults it to 115200). UART0 normally carries the NSH console; when a row selects 102, rcS starts the instance on /dev/ttyS0 at the very end of boot and then calls 'exit', which terminates the console task (nshlib exit -> exit()), leaving the UART to MAVLink. Without 102 the console is untouched.",
+      "verified": "set MAV_2_CONFIG=102 + save + reboot: mavlink status shows instance #2 serial (/dev/ttyS0 @115200, 5760 B/s cap), ps has no nsh_main task and the USB/TEL1 links keep working; set it back to 0 + reboot: nsh_main returns and the ttyS0 instance is gone. Default params never select 102, so a normal boot keeps the console."
     },
     {
       "feature": "MAV_0/1/2 serial table in rcS",
@@ -237,6 +242,7 @@
     "sys_autoconfig": "exported in the PARAM_VALUE list now (812 distinct names incl. hash entry at 45 s session)",
     "cpu": "cpuload.load about 0.25, ram_usage about 0.53 at 45 s with two MAVLink instances running",
     "sensors": "listener sensor_accel / sensor_gyro publishing (device_id 2385929, I2C0 0x68, MPU-6050/6500-class), error_count 0",
+    "uart0_tel2": "MAV_2_CONFIG=102 + save + reboot -> instance #2 on /dev/ttyS0 @115200 (5760 B/s), no nsh_main task in ps; back to 0 + reboot -> nsh_main (PID 2) back, no ttyS0 instance",
     "host_note": "opening the USB-Serial/JTAG CDC from the host resets the chip, so every host session starts with a ~10.5 s boot; QGC on the bench uses mavlink_udp_bridge.py (USB to UDP 14550)"
   },
   "regression_evidence": {
