@@ -7,3 +7,7 @@ desktop.ini
 # Local temp
 *.tmp
 *.log~
+
+# Python
+__pycache__/
+*.pyc

@@ -31,6 +31,12 @@ python tools/mavlink_udp_bridge.py COM68 --gcs-port 14550
 1. Application Settings → Comm Links → Add: type **UDP**, port **14550** (the same as above), connect.
 2. Do **not** also enable a USB/COM link.
 
+### 抓到的心跳多、姿态少？/ Only a few message types?
+
+没有地面站心跳时 PX4 只发最小消息集（心跳、SYS_STATUS、SERVO_OUTPUT_RAW 等，约 150 B/s）。自建脚本要按 1–2 Hz 向桥接端口发 `HEARTBEAT`（sysid 255、compid 190），`ATTITUDE` 等全量流才会出现；QGC 会自动发。
+
+Without a GCS heartbeat PX4 only sends a minimal set (heartbeat, SYS_STATUS, SERVO_OUTPUT_RAW, ~150 B/s). Custom scripts must send `HEARTBEAT` (sysid 255, compid 190) at 1-2 Hz to the bridge port to get the full streams; QGC does this itself.
+
 ## `esp_open.py` — 统一的串口打开方式
 
 给其它诊断脚本复用的打开函数：可选的 RTS/DTR 脉冲把芯片复位到应用（`reset=True`，默认）或以释放线的状态打开（`reset=False`）；统一不做接收缓冲清空。

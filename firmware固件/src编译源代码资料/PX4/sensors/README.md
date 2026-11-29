@@ -109,6 +109,9 @@ The [rcS](overlay/ROMFS/openbl_esp32s3_sensors/init.d/rcS) sequence is: `set +e`
 9. **“已使用”参数才导出给地面站：** PX4 只导出启动期间被读取过的参数（`param show` 亦然），所以 rcS 里引用过的名字会自动出现在地面站参数列表里；不引用就“缺失”。  
    **Only used parameters are exported:** parameters read during boot (or by `param show`) are exported to a GCS; names never read appear as "missing".
 
+10. **没有 GCS 心跳时只有最小消息集：** PX4 在链路未看到地面站心跳前只发 `HEARTBEAT`/`SYS_STATUS`/`SERVO_OUTPUT_RAW`/`EXTENDED_SYS_STATE`/`MISSION_CURRENT` 等（约 150 B/s）；以 1–2 Hz 发送 sysid 255、compid 190 的 `HEARTBEAT` 后 `ATTITUDE`（约 15–20 Hz）等全量流才出现。用自建脚本抓包或验收时要先发心跳，QGC 会自动发。  
+   **Minimal message set until a GCS heartbeat:** until the link sees a ground-station heartbeat PX4 sends only `HEARTBEAT`, `SYS_STATUS`, `SERVO_OUTPUT_RAW`, `EXTENDED_SYS_STATE`, `MISSION_CURRENT` (~150 B/s); sending a `HEARTBEAT` (sysid 255, compid 190) at 1-2 Hz enables the full streams (`ATTITUDE` ~15-20 Hz etc.). Scripts and acceptance tests must send a heartbeat first; QGC does it automatically.
+
 ## 构建与刷写 / Build and flash
 
 ```sh

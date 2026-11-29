@@ -82,6 +82,9 @@ The three rows on the ground station's Serial page map to `MAV_0/1/2_CONFIG`: 0 
 | 传感器<br>Sensors | `listener sensor_accel` / `sensor_gyro` 正常出数（device_id 2385929，I²C0 0x68，MPU-6050/6500 类），`error_count 0`。<br>`listener sensor_accel` / `sensor_gyro` publish normally (device_id 2385929, I²C0 0x68, MPU-6050/6500-class), `error_count 0`. |
 | 会话稳定性<br>Session stability | 多次主机会话（每次打开 COM68 都会复位芯片，约 10.5 s 后首个心跳）均能执行 `ver all`、`mavlink status`、`param show`、`listener`、`cat /etc/init.d/rcS`。长会话偶见 USB 文本夹杂噪声字节，属 CDC 台架现象，不影响 MAVLink。<br>Every host session (opening COM68 resets the chip; first heartbeat ≈10.5 s later) ran `ver all`, `mavlink status`, `param show`, `listener` and `cat /etc/init.d/rcS`. Long sessions occasionally show noise bytes in the USB text console — a CDC bench artefact that does not affect MAVLink. |
 
+补充一个观测：没有地面站心跳时，PX4 只发最小消息集（`HEARTBEAT`、`SYS_STATUS`、`SERVO_OUTPUT_RAW`、`EXTENDED_SYS_STATE`、`MISSION_CURRENT` 等，约 150 B/s）；外部工具以 1–2 Hz 发 `HEARTBEAT`（GCS，compid 190）后，`ATTITUDE`（约 15–20 Hz）、`ATTITUDE_QUATERNION`、`VFR_HUD` 等全量流才出现。QGC 自己会发心跳，正常连接即可看到全量数据，不要据此判断“链路丢数据”。  
+One observation: without a ground-station heartbeat PX4 sends only a minimal set (`HEARTBEAT`, `SYS_STATUS`, `SERVO_OUTPUT_RAW`, `EXTENDED_SYS_STATE`, `MISSION_CURRENT`, about 150 B/s); a tool that sends `HEARTBEAT` (GCS, compid 190) at 1-2 Hz then gets the full streams (`ATTITUDE` ~15-20 Hz, `ATTITUDE_QUATERNION`, `VFR_HUD` and the rest). QGC sends heartbeats itself, so a normal connection shows the full telemetry - do not read the minimal set as a lossy link.  
+
 上一版（2026-11-28）的复验仍成立：122 秒会话 90 个心跳、815 条 `PARAM_VALUE`、按名/按索引读参、写入应答、3 条 NSH 命令全部通过；本版在此基础上加入参数持久化与 TEL1。  
 The previous revision's acceptance (2026-11-28) still holds: 90 heartbeats in a 122 s session, 815 `PARAM_VALUE`, reads by name and index, write acknowledgement, three NSH commands. This revision adds persistence and TEL1 on top.
 
