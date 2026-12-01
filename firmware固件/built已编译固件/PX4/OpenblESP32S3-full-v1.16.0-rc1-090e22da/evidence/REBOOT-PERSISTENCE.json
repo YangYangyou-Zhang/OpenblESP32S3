@@ -1,0 +1,42 @@
+{
+  "pre_reset": {
+    "ap_auto": 1,
+    "mode": 2,
+    "ap_ready": true
+  },
+  "on_after_reset": true,
+  "association_events": [
+    [
+      10,
+      0,
+      true
+    ]
+  ],
+  "dhcp_address_seen": true,
+  "ap": {
+    "wpa2_associated": true,
+    "dhcp": true,
+    "prefix_length": 24
+  },
+  "icmp_echo_replies": 3,
+  "spare_restored": true,
+  "wifi_after_reset": {
+    "parameters": 1420,
+    "telemetry": {
+      "wifi": {
+        "frames": {
+          "ATTITUDE": 145,
+          "AUTOPILOT_VERSION": 1,
+          "BATTERY_STATUS": 6,
+          "HEARTBEAT": 12,
+          "SYS_STATUS": 12
+        },
+        "disarmed": true,
+        "voltage_mv": 22286,
+        "attitude_finite": true
+      }
+    }
+  },
+  "off_after_reset": true,
+  "restored_on": true
+}

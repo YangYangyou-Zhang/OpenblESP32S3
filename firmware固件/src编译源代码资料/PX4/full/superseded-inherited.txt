@@ -1,0 +1,4 @@
+Files present in both the final build overlay (kept) and the inherited
+overlay (not copied), with SHA-256 of each version.
+boards/openbl/esp32s3/nuttx-config/include/board.h  final=125e9443961aae4dfc76c5e7c2e8f9254297e750ee58577b32a9283d4c2c0357  inherited=51af430db1fd09b164fef6fc9b7bdaddcd9b9bc3c40d0a82ac5fcf48dc0340b8
+src/modules/mavlink/mavlink_main.cpp  final=14529d68efcf8f9a313f198cac740570f67ec8ae857cc0f417441d6d08eb96ec  inherited=a3be7afb9a5e6b972ab5e9d9f8c12bd2d4f4f860e7be1462482496125e63c89f

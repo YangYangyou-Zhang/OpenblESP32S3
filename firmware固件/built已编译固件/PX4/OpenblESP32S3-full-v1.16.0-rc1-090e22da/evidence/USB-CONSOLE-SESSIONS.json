@@ -1,0 +1,14 @@
+{
+  "sessions": [
+    6.58,
+    6.58
+  ],
+  "imu_overflow_zero": true,
+  "disarmed": true,
+  "ekf_attitude": true,
+  "ap_ready": true,
+  "usb_instance": true,
+  "mavlink_status": "\ninstance #0:\n\tGCS heartbeat valid\n\tmavlink chan: #0\n\ttype:\t\tUSB CDC\n\tflow control: OFF\n\trates:\n\t  tx: 3129.4 B/s\n\t  txerr: 0.0 B/s\n\t  tx rate mult: 1.000\n\t  tx rate max: 20000 B/s\n\t  rx: 171.3 B/s\n\t  rx loss: 23.3%\n\tReceived Messages:\n\t  sysid:255, compid:190, Total: 32 (lost: 744)\n\tFTP enabled: YES, TX enabled: YES\n\tmode: Normal\n\tForwarding: On\n\tMAVLink version: 2\n\ttransport protocol: serial (/dev/ttyACM0 @2000000)\n\ninstance #1:\n\tmavlink chan: #1\n\ttype:\t\tGENERIC LINK OR RADIO\n\tflow control: OFF\n\trates:\n\t  tx: 0.0 B/s\n\t  txerr: 42.1 B/s\n\t  tx rate mult: 0.050\n\t  tx rate max: 20000 B/s\n\t  rx: 0.0 B/s\n\t  rx loss: 0.0%\n\tFTP enabled: YES, TX enabled: YES\n\tmode: Normal\n\tForwarding: Off\n\tMAVLink version: 1\n\ttransport protocol: UDP (14556, remote port: 14550)\n\tBroadcast enabled: NO\nnsh> ",
+  "openbl_wifi_status": "WiFi runtime: AP ready (lease service bound); network error: 0; apply error: 0; store: 0; committed: 1; persistence: enabled\nForget pending: no\nSTA credentials: SSID set, password set; provisioned yes\nAP credentials: SSID set, password set; provisioned yes\nWIFI_MODE: 2 (AP); effective UDP 172.29.247.2:14550 (local 14556); fixed peer\nnsh> ",
+  "free": "      total       used       free    maxused    maxfree  nused  nfree name\n      73724      40900      32824      42200      32824     26      1 esp32s3-imem\n    8583292     250084    8333208     259160    8333208    924      1 Umem\nnsh> "
+}

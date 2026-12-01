@@ -1,0 +1,27 @@
+{
+  "requested": 60,
+  "answered": 60,
+  "seconds": 7.53,
+  "sample": [
+    [
+      "ADSB_CALLSIGN_1",
+      0
+    ],
+    [
+      "ADSB_CALLSIGN_2",
+      0
+    ],
+    [
+      "ADSB_EMERGC",
+      0
+    ],
+    [
+      "ADSB_EMIT_TYPE",
+      14
+    ],
+    [
+      "ADSB_GPS_OFF_LAT",
+      0
+    ]
+  ]
+}
