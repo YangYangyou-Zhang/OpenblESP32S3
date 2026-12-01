@@ -1,5 +1,9 @@
 # PX4 移植记录 / PX4 port notes
 
+**dual02 双链路台架（2026-12-01）**　N16R8 上的 USB 与 WiFi STA 可同时传输 MAVLink，七项 WiFi 数字设置由 PX4 参数管理，凭据可在按需 Console 中重复编辑。实板已验证双端读写和软件复位后 STA 重连。[固件与中文说明](../../built已编译固件/PX4/OpenblESP32S3-wifi-dual02/README_zh.md)
+
+**dual02 dual-link bench build (2026-12-01).** On N16R8, USB and WiFi STA carry MAVLink concurrently. PX4 parameters hold seven numeric WiFi settings. The on-demand Console lets the operator edit saved credentials. Both links passed parameter reads and writes, and STA rejoined after a software reset. [Firmware and English guide](../../built已编译固件/PX4/OpenblESP32S3-wifi-dual02/README.md)
+
 **传感器目标 `openbl_esp32s3_sensors` 已在本机 N16R8 台架验收（2026-11-28）：16 MB 分区布局配运行期 QIO 引导，MPU-60X0 类 IMU 开机自动启动（500 Hz ODR / 250 Hz 读取、FIFO 溢出 0），EKF2 有 IMU 输入（`attitude: 1`）、平均更新 2670.82 µs，MAVLink 走原生 USB CDC；BMP280/SPL06 气压计驱动已编入并自动探测，本板未装气压计。8 MB PSRAM 可用但本镜像未启用。** [固件包](../../built已编译固件/PX4/OpenblESP32S3-sensors-v1.16.0-rc1-090e22da/README.md) · [源码与实测记录](sensors/README.md)。无 PWM、无解锁、无电机输出，未试飞。  
 **The `openbl_esp32s3_sensors` target passed bench verification on this N16R8 board (2026-11-28): 16 MB partition layout with a runtime-QIO bootloader, the MPU-60X0-class IMU starts automatically at boot (500 Hz ODR / 250 Hz reads, zero FIFO overflows), EKF2 receives IMU data (`attitude: 1`) at 2670.82 µs average, and MAVLink runs on the native USB CDC; the BMP280/SPL06 barometer drivers are compiled in and probed at boot, with no barometer fitted on this unit. The 8 MB PSRAM works but is disabled in this image.** [Firmware package](../../built已编译固件/PX4/OpenblESP32S3-sensors-v1.16.0-rc1-090e22da/README.md) · [Sources and measurements](sensors/README.md). No PWM, arming or motor output; not flown.
 

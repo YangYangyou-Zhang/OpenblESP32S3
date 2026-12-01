@@ -1,0 +1,31 @@
+{
+  "observation_complete": true,
+  "phase": "complete",
+  "raw_traffic_retained": false,
+  "parameter_writes": 0,
+  "resets_requested": 1,
+  "physical_cold_boot": false,
+  "pre_wifi_lport": 14556,
+  "opened_s": 0.032,
+  "capped": false,
+  "prevalid_bytes": 547,
+  "printable_or_lines_bytes": 547,
+  "known_markers": [
+    "idf_boot_tag",
+    "idf_loaded_app",
+    "idf_rng_notice",
+    "idf_image_tag",
+    "idf_segment"
+  ],
+  "events_before_valid": 3,
+  "first_valid_after_reset_s": 5.313,
+  "recognized_lines": 6,
+  "nonempty_lines": 7,
+  "usb_exact": true,
+  "usb_attitude": true,
+  "events_after_valid": 0,
+  "valid_frames": 605,
+  "wifi_exact": true,
+  "wifi_lport": 14556,
+  "wifi_rx_bad": 0
+}

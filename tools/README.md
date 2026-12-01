@@ -1,10 +1,14 @@
 # 台架工具 / Bench tools
 
+dual02 台架版提供原生 USB MAVLink 和板载 WiFi UDP。QGC 可直接选择 USB 串口或监听 WiFi UDP `14550`。用 USB 直连时将串口留给 QGC；下面的工具用于有线转发。[dual02 连接说明](../firmware固件/built已编译固件/PX4/OpenblESP32S3-wifi-dual02/README_zh.md)
+
+dual02 provides native USB MAVLink and onboard WiFi UDP. QGC can use the serial port directly or listen on WiFi UDP `14550`. Leave the serial port available for QGC when connecting directly. The tool below provides wired forwarding. [dual02 connection guide](../firmware固件/built已编译固件/PX4/OpenblESP32S3-wifi-dual02/README.md)
+
 ## `mavlink_udp_bridge.py` — USB CDC ↔ UDP 转发（给 QGC 用）
 
-**为什么需要它：** 本板的 USB-Serial/JTAG CDC 把 DTR 接到 GPIO0（BOOT）、RTS 接到 EN（复位）。QGC 直接打开 COM 口会拉动这两根线，芯片复位或停在下载模式，地面站只能看到一条“没有心跳”的串口。桥接工具以**释放 DTR/RTS** 的方式打开串口，再把 MAVLink 双向转成 UDP，QGC 用 UDP 链路连接即可。
+在早期 `sensors` 台架测试中，主机打开串口时的 DTR/RTS 行为会影响复位。该工具以释放 DTR/RTS 的方式打开串口，再将双向 MAVLink 转至 QGC 的本地 UDP 端口。使用桥接时由它独占串口。
 
-**Why:** on this board the USB-Serial/JTAG CDC wires DTR to GPIO0 (BOOT) and RTS to EN (reset). QGC opening the COM port drives those lines, resetting the chip or holding it in download mode, and the ground station sees a serial port with no heartbeat. The bridge opens the port with DTR/RTS released and forwards MAVLink both ways over UDP; QGC connects through a UDP link instead.
+During earlier `sensors` bench tests, the host's DTR/RTS behavior when opening the serial port affected reset. This tool opens the port with DTR/RTS released, then forwards bidirectional MAVLink to QGC over local UDP. The bridge owns the serial port while it runs.
 
 ### 运行 / Run
 

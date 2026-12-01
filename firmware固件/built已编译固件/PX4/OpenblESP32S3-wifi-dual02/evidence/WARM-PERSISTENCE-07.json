@@ -1,0 +1,99 @@
+{
+  "phase": "complete",
+  "passed": true,
+  "reset_requested": true,
+  "single_deliberate_software_reset_completed": true,
+  "physical_power_cycle": false,
+  "setting_writes": 0,
+  "credential_input": false,
+  "utc": "2026-12-01T08:43:58.357597+00:00",
+  "post_reset": {
+    "usb_tasks": {
+      "checked": true,
+      "rows": 20,
+      "permanent_console_absent": true,
+      "transient_mavlink_shells": 1
+    },
+    "wifi_tasks": {
+      "checked": true,
+      "rows": 22,
+      "permanent_console_absent": true,
+      "transient_mavlink_shells": 1
+    }
+  },
+  "pre_usb_time_boot_ms": 546020,
+  "post_usb_time_boot_ms": 13179,
+  "sta_ready": true,
+  "saved_sta_provisioned": true,
+  "ap_unset": true,
+  "values": {
+    "usb": {
+      "WIFI_MODE": 1,
+      "WIFI_LPORT": 14556,
+      "WIFI_RPORT": 14550,
+      "WIFI_IP0": 0,
+      "WIFI_IP1": 0,
+      "WIFI_IP2": 0,
+      "WIFI_IP3": 0,
+      "IMU_INTEG_RATE": 125
+    },
+    "wifi": {
+      "WIFI_MODE": 1,
+      "WIFI_LPORT": 14556,
+      "WIFI_RPORT": 14550,
+      "WIFI_IP0": 0,
+      "WIFI_IP1": 0,
+      "WIFI_IP2": 0,
+      "WIFI_IP3": 0,
+      "IMU_INTEG_RATE": 125
+    }
+  },
+  "current_read": [
+    "wifi",
+    "IMU_INTEG_RATE"
+  ],
+  "persistence_verified": true,
+  "scored_host_seconds": 30.0,
+  "simultaneous_telemetry": {
+    "usb": {
+      "counts": {
+        "HEARTBEAT": 30,
+        "ATTITUDE": 450,
+        "BATTERY_STATUS": 15,
+        "SYS_STATUS": 30,
+        "AUTOPILOT_VERSION": 1
+      },
+      "armed_seen": false,
+      "system_status": 3,
+      "battery_mv": 21791,
+      "current_unknown": true,
+      "remaining_unknown": true,
+      "attitude_finite": true
+    },
+    "wifi": {
+      "counts": {
+        "HEARTBEAT": 38,
+        "ATTITUDE": 535,
+        "BATTERY_STATUS": 19,
+        "SYS_STATUS": 38,
+        "AUTOPILOT_VERSION": 1
+      },
+      "armed_seen": false,
+      "system_status": 3,
+      "battery_mv": 21934,
+      "current_unknown": true,
+      "remaining_unknown": true,
+      "attitude_finite": true
+    }
+  },
+  "bad_frames_in_window": {
+    "usb": 0,
+    "wifi": 0
+  },
+  "post_radio_time_boot_ms": 66279,
+  "post_total_bad_frames": {
+    "usb": 1,
+    "wifi": 0
+  },
+  "elapsed_s": 74.938
+}

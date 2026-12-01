@@ -1,0 +1,115 @@
+{
+  "phase": "complete",
+  "observation_complete": true,
+  "settings_writes": 0,
+  "credentials_loaded": false,
+  "raw_payload_saved": false,
+  "physical_power_cycle": false,
+  "reset_requested": true,
+  "utc": "2026-12-01T08:46:23.232078+00:00",
+  "events": [
+    {
+      "since_reset_s": 0.079,
+      "good_before": 0,
+      "bytes": 315,
+      "category": "prefix",
+      "known_marker": []
+    },
+    {
+      "since_reset_s": 0.266,
+      "good_before": 0,
+      "bytes": 168,
+      "category": "prefix",
+      "known_marker": []
+    },
+    {
+      "since_reset_s": 5.313,
+      "good_before": 0,
+      "bytes": 64,
+      "category": "prefix",
+      "known_marker": []
+    }
+  ],
+  "before_time_boot_ms": 143819,
+  "warm_reset_returned": true,
+  "open_after_reset_s": 0.016,
+  "passive_bad_count": 3,
+  "passive_good_count": 177,
+  "usb_tasks": {
+    "checked": true,
+    "rows": 20,
+    "permanent_console_absent": true,
+    "transient_mavlink_shells": 1
+  },
+  "usb_exact_build": true,
+  "first_post_identity_time_boot_ms": 16265,
+  "usb_sample": {
+    "seconds": 12,
+    "counts": {
+      "AUTOPILOT_VERSION": 1,
+      "COMMAND_ACK": 1,
+      "ATTITUDE": 180,
+      "ATTITUDE_QUATERNION": 120,
+      "ALTITUDE": 12,
+      "LOCAL_POSITION_NED": 12,
+      "VFR_HUD": 48,
+      "HEARTBEAT": 12,
+      "BATTERY_STATUS": 6,
+      "ESTIMATOR_STATUS": 6,
+      "EXTENDED_SYS_STATE": 12,
+      "OPEN_DRONE_ID_LOCATION": 12,
+      "SYS_STATUS": 12,
+      "MISSION_CURRENT": 12,
+      "PING": 1,
+      "VIBRATION": 1
+    },
+    "armed_seen": false,
+    "system_status": 3,
+    "battery_mv": 21637,
+    "current_unknown": true,
+    "remaining_unknown": true,
+    "attitude_finite": true
+  },
+  "final_usb_bad_count": 3,
+  "first_valid": {
+    "kind": "AUTOPILOT_VERSION",
+    "after_reset_s": 5.313
+  },
+  "bad_before_first_valid": 3,
+  "bad_after_first_valid": 0,
+  "bad_before_bytes": 547,
+  "bad_after_bytes": 0,
+  "known_markers_before": [],
+  "known_markers_after": [],
+  "usb_good_count": 882,
+  "wifi_exact_build": true,
+  "wifi_sample": {
+    "seconds": 6,
+    "counts": {
+      "ATTITUDE_QUATERNION": 74,
+      "AUTOPILOT_VERSION": 1,
+      "COMMAND_ACK": 1,
+      "ATTITUDE": 110,
+      "VFR_HUD": 29,
+      "HEARTBEAT": 7,
+      "ALTITUDE": 7,
+      "BATTERY_STATUS": 4,
+      "ESTIMATOR_STATUS": 4,
+      "EXTENDED_SYS_STATE": 7,
+      "LOCAL_POSITION_NED": 7,
+      "OPEN_DRONE_ID_LOCATION": 7,
+      "SYS_STATUS": 7,
+      "MISSION_CURRENT": 7,
+      "PING": 1,
+      "VIBRATION": 1
+    },
+    "armed_seen": false,
+    "system_status": 3,
+    "battery_mv": 21780,
+    "current_unknown": true,
+    "remaining_unknown": true,
+    "attitude_finite": true
+  },
+  "wifi_bad_count": 0,
+  "elapsed_s": 48.641
+}

@@ -1,0 +1,61 @@
+{
+  "passed": false,
+  "phase": "same_value_port_set",
+  "expected_time": "Dec  1 2026 15:04:52",
+  "duration_requested": 30,
+  "links": {
+    "usb": {
+      "identity_verified": true,
+      "tasks": {
+        "checked": true,
+        "rows": 22,
+        "permanent_console_absent": true,
+        "transient_mavlink_shells": 1
+      },
+      "parameters": {
+        "count": 231,
+        "complete": true,
+        "hash_response_seen": true
+      },
+      "parameter_set": {
+        "name": "WIFI_LPORT",
+        "value": 14556,
+        "same_value": true,
+        "ack_and_readback": true
+      },
+      "transport": {
+        "bytes_received": 30200,
+        "bad_data_frames": 0,
+        "target": [
+          1,
+          1
+        ]
+      },
+      "transport_closed": true
+    },
+    "udp": {
+      "identity_verified": true,
+      "tasks": {
+        "checked": true,
+        "rows": 22,
+        "permanent_console_absent": true,
+        "transient_mavlink_shells": 1
+      },
+      "parameters": {
+        "count": 231,
+        "complete": true,
+        "hash_response_seen": true
+      },
+      "transport": {
+        "bytes_received": 55150,
+        "bad_data_frames": 0,
+        "target": [
+          1,
+          1
+        ]
+      },
+      "transport_closed": true
+    }
+  },
+  "error": "Dual-link check failed; raw transport and exception content withheld"
+}

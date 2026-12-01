@@ -1,0 +1,18 @@
+Offline host regression, final parameter client
+e14b2392d9f476517991355a62d2c2b9243a6710c1b254ec70a2049d993513c4  bench_qgc.py
+0f2a257b15674576456ee087efad4ffb8fa565682d87598623b310dbddc27a3d  bench_dual_param_receipts.py
+90a88b53fe29807d42b050cceb022caf6c94eadddb3a77d18bca1111ca08c741  host_tests/test_bench_qgc.py
+e0830631be78595e3cd3ffd5f50987be3bda115520333c804de566c858dfe860  host_tests/test_dual_mavlink.py
+ead5b3d10eb299958aafb68977200a5916015833ccdaa260b794fd9de76bad79  host_tests/test_qgc_udp.py
+f9ce3ba0f0f23f56809cc8093e952d059105de2d8364ee653662a3f78160090f  host_tests/test_bench_usb_debug.py
+b78c91bb2b40a6a3f2175225518d97dbd9ff11b720853d8471993b7220795d39  host_tests/test_usb_timeouts.py
+2073ece5dfa57c846381863ecceb7b18a4ccbce31c69246fa2f87031c6fda325  host_tests/test_wifi_console.py
+629a8f7d7440e9c985973c29be390108d1e3c07bcd4f606dccaa42591fa3e4e0  host_tests/test_usb_role.py
+04e3c0cac9048716e15c0a88547604de586832a6382e10590984927e546e0a9b  host_tests/test_elf_sections.py
+7e9302358d737212387b508eab5410d4cba2bbe27d913aa642a7df29d4c67925  host_tests/test_rtc_image.py
+.......................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 215 tests in 9.056s
+
+OK
+Tested sources unchanged during run: True

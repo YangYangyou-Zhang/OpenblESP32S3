@@ -1,0 +1,16 @@
+#!/bin/sh
+# Started from rcS at every boot; safe to run manually on the motor-inert bench.
+# The MPU9250 sometimes does not answer the first probe right after reset, so
+# retry briefly before starting the rest of the stack.
+param set-default IMU_GYRO_RATEMAX 250
+param set-default EKF2_PREDICT_US 20000
+if ! mpu9250_i2c -I -b 1 start; then
+  usleep 500000
+  if ! mpu9250_i2c -I -b 1 start; then
+    usleep 500000
+    mpu9250_i2c -I -b 1 start
+  fi
+fi
+sensors start
+land_detector start multicopter
+ekf2 start

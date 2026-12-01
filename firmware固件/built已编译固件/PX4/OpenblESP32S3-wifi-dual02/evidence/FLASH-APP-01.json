@@ -1,0 +1,19 @@
+{
+  "candidate_sha256": "7fb2305e4aa080a3fee6ab9d4453f95a4f152d4083c590df53825a1fff9c68d6",
+  "previous_sha256": "ec9b38d3f01fcde3b626239a1cba2cd9ab5af103382fa6a07bcea87a6013cf6e",
+  "write_start": "0x10000",
+  "erase_exclusive_end": "0x14a000",
+  "app_verified": true,
+  "protected_regions_unchanged": true,
+  "reset_sent": true,
+  "protected_before_sha256": {
+    "boot_table_nvs_phy": "8d067815f52e6ef8a5d7ebc939ff8543e880f64f676050a06388919d0594696d",
+    "flight_params": "b6e394a8abd5469389d20292a7bdd36dfa7a840201537073d61bfe254789c887",
+    "proposed_wifi_slots": "7b5b8ede6b89e24ac9ef8ded3c9878c79f92c268e0249e3706b48a185b32be8d"
+  },
+  "protected_after_sha256": {
+    "boot_table_nvs_phy": "8d067815f52e6ef8a5d7ebc939ff8543e880f64f676050a06388919d0594696d",
+    "flight_params": "b6e394a8abd5469389d20292a7bdd36dfa7a840201537073d61bfe254789c887",
+    "proposed_wifi_slots": "7b5b8ede6b89e24ac9ef8ded3c9878c79f92c268e0249e3706b48a185b32be8d"
+  }
+}

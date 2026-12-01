@@ -1,0 +1,45 @@
+{
+  "passed": false,
+  "phase": "both_identities_and_final_role",
+  "expected_time": "Dec  1 2026 15:04:52",
+  "duration_requested": 30.0,
+  "links": {
+    "usb": {
+      "identity_verified": true,
+      "tasks": {
+        "checked": true,
+        "rows": 22,
+        "permanent_console_absent": true,
+        "transient_mavlink_shells": 1
+      },
+      "transport": {
+        "bytes_received": 11131,
+        "bad_data_frames": 1,
+        "target": [
+          1,
+          1
+        ]
+      },
+      "transport_closed": true
+    },
+    "udp": {
+      "identity_verified": true,
+      "tasks": {
+        "checked": true,
+        "rows": 22,
+        "permanent_console_absent": true,
+        "transient_mavlink_shells": 1
+      },
+      "transport": {
+        "bytes_received": 6598,
+        "bad_data_frames": 0,
+        "target": [
+          1,
+          1
+        ]
+      },
+      "transport_closed": true
+    }
+  },
+  "error": "Dual-link check failed; raw transport and exception content withheld"
+}

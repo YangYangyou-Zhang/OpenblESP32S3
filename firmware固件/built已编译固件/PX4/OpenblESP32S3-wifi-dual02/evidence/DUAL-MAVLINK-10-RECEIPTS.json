@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "record": "DUAL-MAVLINK-10.json",
+  "bench_qgc_sha256": "1774a10521cc657a36a409ab3e554b9aa8a06a2a1450d773b8393e859cbbc8d2",
+  "links": {
+    "usb": {
+      "read_before_set": {
+        "before": 233,
+        "after": 239,
+        "matching_frames": 1,
+        "type": "INT32",
+        "value": 14556,
+        "value_bytes_hex": "dc380000"
+      },
+      "set_ack": {
+        "before": 239,
+        "after": 240,
+        "matching_frames": 1,
+        "type": "INT32",
+        "value": 14556,
+        "value_bytes_hex": "dc380000"
+      },
+      "readback": {
+        "before": 240,
+        "after": 241,
+        "matching_frames": 1,
+        "type": "INT32",
+        "value": 14556,
+        "value_bytes_hex": "dc380000"
+      }
+    },
+    "wifi": {
+      "read_before_set": {
+        "before": 233,
+        "after": 239,
+        "matching_frames": 1,
+        "type": "INT32",
+        "value": 14556,
+        "value_bytes_hex": "dc380000"
+      },
+      "set_ack": {
+        "before": 239,
+        "after": 240,
+        "matching_frames": 1,
+        "type": "INT32",
+        "value": 14556,
+        "value_bytes_hex": "dc380000"
+      },
+      "readback": {
+        "before": 240,
+        "after": 241,
+        "matching_frames": 1,
+        "type": "INT32",
+        "value": 14556,
+        "value_bytes_hex": "dc380000"
+      }
+    }
+  },
+  "elapsed_s": 86.984
+}
