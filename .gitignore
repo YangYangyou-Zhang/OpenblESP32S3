@@ -14,3 +14,11 @@ __pycache__/
 
 # IDE
 .vscode/
+
+# Prebuilt firmware binaries are published as GitHub/Gitee Releases, not stored in git
+firmware固件/built已编译固件/**/*.bin
+firmware固件/built已编译固件/**/*.hex
+firmware固件/built已编译固件/**/*.elf
+firmware固件/built已编译固件/**/*.apj
+firmware固件/built已编译固件/**/*.px4
+firmware固件/built已编译固件/**/*.uf2
