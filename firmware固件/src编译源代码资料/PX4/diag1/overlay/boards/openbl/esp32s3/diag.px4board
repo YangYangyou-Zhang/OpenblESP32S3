@@ -1,3 +1,0 @@
-# OpenblESP32S3 PX4 diag1: bench tools only. uORB/HRT are started by px4_platform_init.
-CONFIG_SYSTEMCMDS_UORB=y
-CONFIG_SYSTEMCMDS_VER=y

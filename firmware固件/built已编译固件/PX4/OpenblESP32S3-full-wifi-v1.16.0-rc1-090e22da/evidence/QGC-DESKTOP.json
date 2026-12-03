@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-03",
+  "application_sha256": "609f651b509e60d8ca30c3be77e2320b83438d26b64615c82bee586924e65056",
+  "qgc_version": "5.1.5",
+  "scope": "Desktop QGC over the factory AP with passive USB observation",
+  "runs": [
+    {
+      "board_restarted_before_session": false,
+      "qgc_parameter_cache_isolated": false,
+      "observation_window_seconds": 330,
+      "parameter_count_from_board_udp": 1411,
+      "parameter_transfer_seconds": 65.659,
+      "max_board_heartbeat_gap_seconds": 5.023,
+      "usb_heartbeat_count": 374,
+      "usb_reboot_detected_during_session": false,
+      "armed_seen": false
+    },
+    {
+      "board_restarted_before_session": true,
+      "qgc_parameter_cache_isolated": true,
+      "observation_window_seconds": 330,
+      "parameter_count_from_board_udp": 1411,
+      "parameter_transfer_seconds": 67.461,
+      "max_board_heartbeat_gap_seconds": 4.425,
+      "usb_heartbeat_count": 380,
+      "usb_reboot_detected_during_session": false,
+      "armed_seen": false
+    }
+  ],
+  "owner_reported_manual_wifi_connections_passed_on_multiple_devices": true
+}

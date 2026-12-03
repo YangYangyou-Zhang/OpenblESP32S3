@@ -1,8 +1,0 @@
-#!/bin/sh
-# Ground-station link only.
-# The NSH console is UART0 (/dev/ttyS0). The native USB CDC (/dev/ttyACM0)
-# carries MAVLink for the ground station and nothing else.
-# No sensor probe, no PWM/actuator setup, no airframe is started here.
-echo "OpenblESP32S3 PX4 gcs | ground station link only"
-commander start
-mavlink start -d /dev/ttyACM0

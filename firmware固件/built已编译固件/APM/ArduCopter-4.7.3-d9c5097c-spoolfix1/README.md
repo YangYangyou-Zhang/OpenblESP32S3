@@ -15,9 +15,11 @@ Target: `esp32s3Openbl` / `OpenblESP32S3drone`. Flash configuration: 8 MB, DIO, 
 
 | 文件<br>File | 地址<br>Offset |
 |---|---:|
-| [bootloader/bootloader.bin](bootloader/bootloader.bin) — 二级引导 / bootloader | `0x0` |
-| [partition_table/partition-table.bin](partition_table/partition-table.bin) — 分区表 / partition table | `0x10000` |
-| [ardupilot.bin](ardupilot.bin) — **ArduCopter 应用 / application** | **`0x20000`** |
+| `bootloader/bootloader.bin` — 二级引导 / bootloader | `0x0` |
+| `partition_table/partition-table.bin` — 分区表 / partition table | `0x10000` |
+| `ardupilot.bin` — **ArduCopter 应用 / application** | **`0x20000`** |
+
+三个文件位于 `apm-4.7.3-spoolfix1` Release 包。The `apm-4.7.3-spoolfix1` Release package contains all three files. [固件下载 / Firmware downloads](../../README.md)
 
 分区表与保留的 [beta7 修复版](../ArduCopter-4.7.0-beta7-97775f82-spoolfix1/README.md)逐字节相同。已知板上是同样的引导与分区布局时，可以只更新 `factory` 应用；全套安装则使用本目录配套文件。升级前保存参数，不需要为这次升级整片擦除。见[本次烧录清单](flasher_args.json)和 [flash_args](flash_args)。  
 The partition table is byte-identical to that of the retained [patched beta7](../ArduCopter-4.7.0-beta7-97775f82-spoolfix1/README.md). An app-only `factory` update is an option if the installed bootloader and partition layout are known to match. For a full installation use this directory’s matched files. Back up parameters; a whole-chip erase is not required. See the [flash manifest](flasher_args.json) and [flash_args](flash_args).

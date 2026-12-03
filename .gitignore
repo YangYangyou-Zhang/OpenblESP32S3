@@ -22,3 +22,4 @@ firmware固件/built已编译固件/**/*.elf
 firmware固件/built已编译固件/**/*.apj
 firmware固件/built已编译固件/**/*.px4
 firmware固件/built已编译固件/**/*.uf2
+firmware固件/built已编译固件/**/*.zip

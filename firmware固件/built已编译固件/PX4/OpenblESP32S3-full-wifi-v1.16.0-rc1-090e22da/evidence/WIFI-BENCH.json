@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-03",
+  "passed": true,
+  "application_sha256": "609f651b509e60d8ca30c3be77e2320b83438d26b64615c82bee586924e65056",
+  "board": "OpenblESP32S3 N16R8",
+  "build_time": "Dec  3 2026 13:46:52",
+  "scope": "Simultaneous USB and factory WiFi AP MAVLink on the disarmed bench board",
+  "same_board_boot_through_reconnections": true,
+  "parameter_index_sha256": "065f67db41d129d27a5ad7ea0e45cc4295ae55f62c72b789207a523a77b8d71f",
+  "ap_tx_watchdog_count_delta": 0,
+  "links": {
+    "usb": {
+      "parameter_count": 1411,
+      "all_parameter_names_and_indexes_match": true,
+      "parameter_transfer_seconds": 2.75,
+      "max_heartbeat_gap_seconds": 3.046,
+      "attitude_received": true,
+      "battery_telemetry_received": true,
+      "armed_seen": false
+    },
+    "wifi": {
+      "parameter_count": 1411,
+      "all_parameter_names_and_indexes_match": true,
+      "parameter_transfer_seconds": 75.047,
+      "max_heartbeat_gap_seconds": 4.531,
+      "attitude_received": true,
+      "battery_telemetry_received": true,
+      "armed_seen": false,
+      "first_heartbeat_from_listener_start_seconds": 0.109,
+      "duration_seconds": 330.125,
+      "heartbeat_rate_hz": 0.972
+    },
+    "udp_listener_reopened": {
+      "parameter_count": 1411,
+      "all_parameter_names_and_indexes_match": true,
+      "parameter_transfer_seconds": 70.437,
+      "max_heartbeat_gap_seconds": 2.016,
+      "attitude_received": true,
+      "battery_telemetry_received": true,
+      "armed_seen": false,
+      "first_heartbeat_from_listener_start_seconds": 0.422
+    },
+    "wifi_ap_rejoined": {
+      "parameter_count": 1411,
+      "all_parameter_names_and_indexes_match": true,
+      "parameter_transfer_seconds": 70.734,
+      "max_heartbeat_gap_seconds": 1.937,
+      "attitude_received": true,
+      "battery_telemetry_received": true,
+      "armed_seen": false,
+      "first_heartbeat_from_listener_start_seconds": 0.125
+    }
+  },
+  "battery_calibration": {
+    "original_v": 0.0,
+    "wifi_verified_v": 0.0625,
+    "restored_v": 0.0,
+    "restore_link": "wifi",
+    "usb_restore_verified": true
+  }
+}

@@ -1,5 +1,0 @@
-echo "OpenblESP32S3 PX4 diag1 | bench only | no motors"
-ver hw
-openbl_diag time
-uorb status
-echo "NSH: ver all, uorb status, openbl_diag time, openbl_diag whoami"

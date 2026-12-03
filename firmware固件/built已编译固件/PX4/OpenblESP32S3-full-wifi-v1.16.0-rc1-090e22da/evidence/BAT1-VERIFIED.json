@@ -1,0 +1,27 @@
+{
+  "romfs_root": "openbl_esp32s3_full",
+  "parameter_count": 1411,
+  "parameter_metadata_count": 1432,
+  "calibration_params_present": true,
+  "removed_battery_parameters": [
+    "BAT2_CAPACITY",
+    "BAT2_N_CELLS",
+    "BAT2_R_INTERNAL",
+    "BAT2_SOURCE",
+    "BAT2_V_CHARGED",
+    "BAT2_V_EMPTY",
+    "BAT3_CAPACITY",
+    "BAT3_N_CELLS",
+    "BAT3_R_INTERNAL",
+    "BAT3_SOURCE",
+    "BAT3_V_CHARGED",
+    "BAT3_V_EMPTY"
+  ],
+  "imu_rate_minimums": {
+    "IMU_INTEG_RATE": 50,
+    "IMU_GYRO_RATEMAX": 50
+  },
+  "rcs_imu_defaults_50": true,
+  "rcs_wifi_boot": true,
+  "nuttx_wifi": true
+}

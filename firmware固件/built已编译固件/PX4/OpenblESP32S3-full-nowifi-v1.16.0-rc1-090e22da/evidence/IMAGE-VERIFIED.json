@@ -1,0 +1,22 @@
+{
+  "role": "mavlink-no-wifi",
+  "build_time": "Dec  2 2026 11:40:22",
+  "application_bytes": 1347936,
+  "application_sha256": "7d631c5169cf0223802e4d6f20c519b1855bce85596dabb97ac716a9ab4e6f7d",
+  "parameter_count": 1411,
+  "parameter_metadata_count": 1432,
+  "romfs_scripts": [
+    "init.d/airframes/11001_hexa_cox",
+    "init.d/airframes/12001_octo_cox",
+    "init.d/airframes/4001_quad_x",
+    "init.d/airframes/4099_custom",
+    "init.d/airframes/6001_hexa_x",
+    "init.d/airframes/8001_octo_x",
+    "init.d/rc.mc_apps",
+    "init.d/rc.mc_defaults",
+    "init.d/rc.vehicle_setup",
+    "init.d/rcS"
+  ],
+  "elf_bin_verified": true,
+  "inert_wifi_params_present": true
+}

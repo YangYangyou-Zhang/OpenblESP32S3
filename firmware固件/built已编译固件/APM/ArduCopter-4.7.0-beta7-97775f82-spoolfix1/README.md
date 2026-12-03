@@ -10,9 +10,11 @@ Target `esp32s3Openbl`, board name `OpenblESP32S3drone`, ESP32-S3 / 8 MB flash /
 
 | 本次构建文件<br>File from this build | 地址<br>Offset |
 |---|---:|
-| [bootloader/bootloader.bin](bootloader/bootloader.bin) — 引导 / bootloader | `0x0` |
-| [partition_table/partition-table.bin](partition_table/partition-table.bin) — 分区表 / partition table | `0x10000` |
-| [ardupilot.bin](ardupilot.bin) — **应用程序 / application** | **`0x20000`** |
+| `bootloader/bootloader.bin` — 引导 / bootloader | `0x0` |
+| `partition_table/partition-table.bin` — 分区表 / partition table | `0x10000` |
+| `ardupilot.bin` — **应用程序 / application** | **`0x20000`** |
+
+三个文件位于 `apm-4.7.0-beta7-spoolfix1` Release 包。The `apm-4.7.0-beta7-spoolfix1` Release package contains all three files. [固件下载 / Firmware downloads](../../README.md)
 
 **不要把应用写到 `0x0`。** 若已确认板上引导和分区与本包匹配，可只更新 `factory` 应用；首次完整安装使用本目录的三份配套文件。烧录前先保存参数，不需要为这次更新整片擦除。以[本次地址清单](flasher_args.json)和 [flash_args](flash_args) 为准。  
 **Never write the application at `0x0`.** An app-only `factory` update is an option if the installed bootloader and partition layout are known to match. For a complete installation use this directory’s matched three files. Back up parameters first; a whole-chip erase is not required for this update. See [this build’s manifest](flasher_args.json) and [flash_args](flash_args).

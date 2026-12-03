@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-03",
+  "board": "OpenblESP32S3 N16R8",
+  "application_sha256": "609f651b509e60d8ca30c3be77e2320b83438d26b64615c82bee586924e65056",
+  "flash_size_bytes": 16777216,
+  "whole_chip_erase_verified": true,
+  "whole_chip_write_verified": true,
+  "reset_sent": true,
+  "components": [
+    {
+      "address": "0x0",
+      "file": "bootloader-16m-qio.bin",
+      "bytes": 22544,
+      "sha256": "434a975a2b70250758c3f69f2a71485c905e8e9c733df5bbd2c1906ef1d97f20",
+      "readback_sha256": "434a975a2b70250758c3f69f2a71485c905e8e9c733df5bbd2c1906ef1d97f20"
+    },
+    {
+      "address": "0x8000",
+      "file": "partition-table-16m.bin",
+      "bytes": 3072,
+      "sha256": "38e169fd2af443388b72140c47e1ba8120e25a7351ba9dc11dcb317737685691",
+      "readback_sha256": "38e169fd2af443388b72140c47e1ba8120e25a7351ba9dc11dcb317737685691"
+    },
+    {
+      "address": "0x10000",
+      "file": "openbl_esp32s3_full.bin",
+      "bytes": 1843824,
+      "sha256": "609f651b509e60d8ca30c3be77e2320b83438d26b64615c82bee586924e65056",
+      "readback_sha256": "609f651b509e60d8ca30c3be77e2320b83438d26b64615c82bee586924e65056"
+    },
+    {
+      "address": "0x410000",
+      "file": "params-empty-native.bin",
+      "bytes": 262144,
+      "sha256": "19cb8ed91992f660aae91455759e897a37f0f81748b3f467714f57b2c02222fa",
+      "readback_sha256": "19cb8ed91992f660aae91455759e897a37f0f81748b3f467714f57b2c02222fa"
+    }
+  ]
+}

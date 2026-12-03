@@ -1,0 +1,21 @@
+{
+  "role": "mavlink",
+  "build_time": "Dec  3 2026 13:46:52",
+  "application_bytes": 1843824,
+  "application_sha256": "609f651b509e60d8ca30c3be77e2320b83438d26b64615c82bee586924e65056",
+  "parameter_count": 1411,
+  "parameter_metadata_count": 1432,
+  "romfs_scripts": [
+    "init.d/airframes/11001_hexa_cox",
+    "init.d/airframes/12001_octo_cox",
+    "init.d/airframes/4001_quad_x",
+    "init.d/airframes/4099_custom",
+    "init.d/airframes/6001_hexa_x",
+    "init.d/airframes/8001_octo_x",
+    "init.d/rc.mc_apps",
+    "init.d/rc.mc_defaults",
+    "init.d/rc.vehicle_setup",
+    "init.d/rcS"
+  ],
+  "elf_bin_verified": true
+}

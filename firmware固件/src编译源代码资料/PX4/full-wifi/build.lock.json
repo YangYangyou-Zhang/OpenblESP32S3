@@ -1,0 +1,106 @@
+{
+  "px4": "090e22da07d36507529ec359ac8e8249f49ecf3e",
+  "nuttx": "75819a38b59a1814a836525f48a95f76153043ee",
+  "apps": "8ff533beb37eeef1f288c467acd7c50b542464eb",
+  "hal": "65d20bfeed8dc22ff6eb096cea4486f925b92f1e",
+  "toolchain": "Xtensa GCC 13.2.0",
+  "esptool": "4.12.0",
+  "profile": "Full flight stack with USB/WiFi MAVLink, BAT1-only ADC telemetry and runtime divider/offset calibration; IMU defaults 50 Hz.",
+  "target": "openbl_esp32s3_full",
+  "usb_role": "mavlink",
+  "mbedtls_patches": [
+    "0001-mbedtls_add_prefix.patch",
+    "0002-mbedtls_add_prefix.patch",
+    "0003-mbedtls_add_prefix_to_macro.patch",
+    "0004-mbedtls_add_prefix_to_macro.patch",
+    "0005-mbedtls_add_prefix_to_macro.patch",
+    "0006-mbedtls_add_prefix_to_macro.patch"
+  ],
+  "s3_archives": {
+    "esp_coex/lib/esp32s3/libcoexist.a": "687141768f79b19d18069306255ff14fdb785a03c5effa37a6d801adcf5ae580",
+    "esp_phy/lib/esp32s3/libbtbb.a": "62749de05c432584f207f3c3b660617620eb35cca9bbe4716f90175fb09ac029",
+    "esp_phy/lib/esp32s3/libbttestmode.a": "14495d9ed96eabe3862fa53163b1d2f993cbf35636ce02839eca177558cfef67",
+    "esp_phy/lib/esp32s3/libphy.a": "95560823fa3e3cc08858327fabf7146a10914485ff2e5ff2046de852241f9581",
+    "esp_phy/lib/esp32s3/librfate.a": "b451caa66762e21b1516865fee89105027085ecdb95484ad61e9b649b56ddc6f",
+    "esp_phy/lib/esp32s3/librftest.a": "c54d142239363adef6d7675b2ce7f7592696ed69c92f89e1628d119bfc0becad",
+    "esp_wifi/lib/esp32s3/libcore.a": "54c1c6268400a9732fb56ee6840a59b5679cb4d0645ec816d8ee0088ddb89ebb",
+    "esp_wifi/lib/esp32s3/libespnow.a": "c68ea77b21fd95a2e993f38abbaa8c564f0cd1751dba76dbdaa61803d048059d",
+    "esp_wifi/lib/esp32s3/libmesh.a": "97ec477beb2039a8b084acd05967160fbebcfa88b6970ec262e1f071f2e6bcf0",
+    "esp_wifi/lib/esp32s3/libnet80211.a": "7eaf5419559a15b9f00a2f67ce0fefa40ffbbd10157307224d4b88c16c4683f3",
+    "esp_wifi/lib/esp32s3/libpp.a": "fa29acff90f4c85ee2f8fc077a491340cb70c481a899150d1445ffae0f7246af",
+    "esp_wifi/lib/esp32s3/libsmartconfig.a": "0a04c23f67c7503a7459fe1142857236919b69423cc366f47e824c1356ecce07",
+    "esp_wifi/lib/esp32s3/libwapi.a": "acc4403f0fdf9dbb44e634eee4297b200ea3bf3d6cd1737c1a9c63438840c4d6"
+  },
+  "submodule_pins": {
+    "esp_coex/lib": "94ebf43111a5889a3a97fd470b7148cd6b692b7c",
+    "esp_phy/lib": "06e7625de197bc12797dd701d6762229bca01826",
+    "esp_wifi/lib": "dffb3f92194f571c18473387ab9fac62a1f64e67",
+    "mbedtls/mbedtls": "72aa687352a469044cbb946f3fdb261430e41ce1"
+  },
+  "wifi_stack": true,
+  "s3_archives_linked": true,
+  "battery_parameters": {
+    "instances": 1,
+    "removed": [
+      "BAT2_CAPACITY",
+      "BAT2_N_CELLS",
+      "BAT2_R_INTERNAL",
+      "BAT2_SOURCE",
+      "BAT2_V_CHARGED",
+      "BAT2_V_EMPTY",
+      "BAT3_CAPACITY",
+      "BAT3_N_CELLS",
+      "BAT3_R_INTERNAL",
+      "BAT3_SOURCE",
+      "BAT3_V_CHARGED",
+      "BAT3_V_EMPTY"
+    ],
+    "calibration": [
+      "BAT1_V_DIV",
+      "BAT1_V_OFFSET"
+    ],
+    "generator": "src/lib/battery/module.yaml + src/lib/battery/CMakeLists.txt (per-board file(GENERATE))"
+  },
+  "build": {
+    "date": "2026-12-03",
+    "time": "Dec  3 2026 13:46:52",
+    "parallel_jobs": 16,
+    "application_bytes": 1843824,
+    "application_sha256": "609f651b509e60d8ca30c3be77e2320b83438d26b64615c82bee586924e65056",
+    "elf_bytes": 32639868,
+    "elf_sha256": "a2b3adc618940d5e76e111995df3f961ee6a46f6ecb191e26273715b79ae78b0",
+    "parameter_count": 1411,
+    "parameter_metadata_count": 1432
+  },
+  "bench_verification": "Disarmed hardware: simultaneous USB and WiFi AP MAVLink, desktop QGC, and owner-reported manual WiFi checks on multiple devices.",
+  "mavlink": "5bfd76d80281f6027134e854aafe6cb3dbfbe9e1",
+  "community_tag": "v1.16.0-rc1",
+  "version_generator": {
+    "path": "Tools/openbl_diag1/version_header.py",
+    "sha256": "05906d6499f01dc1ebcb9c3722669b354d98a4cffac2a1e34a65126d2a966704"
+  },
+  "littlefs": {
+    "tag": "v2.5.1",
+    "revision": "6a53d76e90af33f0656333c1db09bd337fa75d23",
+    "nuttx_patches": [
+      "lfs_util.patch",
+      "lfs_getpath.patch",
+      "lfs_getsetattr.patch"
+    ]
+  },
+  "frozen_overlay_archive_sha256": "d7203809a25ac410a5e8225bcf65285d38e27ba04cb37a905a4117041b4f4b77",
+  "build_tools": {
+    "compiler_release": "esp-13.2.0_20240530",
+    "compiler_archive_sha256": "fcef03d87eac44c0dbee2bbee98443ed2fcf82720dcd8ebfe00640807b0f07c2",
+    "python": "3.12.12",
+    "cmake": "3.30.9",
+    "ninja": "1.11.1.4",
+    "build_target": "openbl_full_bin"
+  },
+  "additional_submodule_pins": {
+    "src/lib/events/libevents": "9ef591c447fe0386d698bf6fb9a6d27e43988ee4",
+    "src/drivers/gps/devices": "4cea5de87ce7e2a52e5289bd3639fd8eb770eafa",
+    "src/lib/heatshrink/heatshrink": "052e6de72f67f1777198bce98f3de62f7f3c16a0",
+    "src/modules/mavlink/mavlink/pymavlink": "4960d4d20dcf9fc2981785355567fc5773416bc9"
+  }
+}

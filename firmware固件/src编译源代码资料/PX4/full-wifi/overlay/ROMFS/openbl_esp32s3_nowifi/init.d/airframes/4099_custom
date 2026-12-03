@@ -1,0 +1,31 @@
+#!/bin/sh
+#
+# @name Custom mixer (edit this file)
+#
+# @type Quadrotor x
+# @class Copter
+#
+# Template for a custom frame/mixer.  The stock layouts live in the other
+# files of this directory (4001/6001/8001/11001/12001).  Edit the CA_ROTOR*
+# lines below (position and yaw/torque KM) and the PWM_MAIN_FUNC* bindings in
+# rcS, then select SYS_AUTOSTART 4099.
+#
+# Parameters are RAM-only: the selection applies to the current boot.  Change
+# the rcS default (param set-default SYS_AUTOSTART ...) to make it permanent.
+#
+. ${R}etc/init.d/rc.mc_defaults
+
+# Example: the stock quad X geometry with PX4 motor numbering (motor 1 front
+# right, counter-clockwise).  For a different frame keep the same numbering
+# that the PWM_MAIN_FUNC* mapping in rcS uses.
+param set-default CA_ROTOR_COUNT 4
+param set-default CA_ROTOR0_PX 1
+param set-default CA_ROTOR0_PY 1
+param set-default CA_ROTOR1_PX -1
+param set-default CA_ROTOR1_PY -1
+param set-default CA_ROTOR2_PX 1
+param set-default CA_ROTOR2_PY -1
+param set-default CA_ROTOR2_KM -0.05
+param set-default CA_ROTOR3_PX -1
+param set-default CA_ROTOR3_PY 1
+param set-default CA_ROTOR3_KM -0.05

@@ -1,8 +1,8 @@
 # 台架工具 / Bench tools
 
-dual02 台架版提供原生 USB MAVLink 和板载 WiFi UDP。QGC 可直接选择 USB 串口或监听 WiFi UDP `14550`。用 USB 直连时将串口留给 QGC；下面的工具用于有线转发。[dual02 连接说明](../firmware固件/built已编译固件/PX4/OpenblESP32S3-wifi-dual02/README_zh.md)
+两版 PX4 full 都支持原生 USB MAVLink，带 WiFi 版也可连接 QGC 的 UDP `14550`。直连时由 QGC 使用串口，使用有线转发时由下方的桥接工具使用串口。[带 WiFi 版](../firmware固件/built已编译固件/PX4/OpenblESP32S3-full-wifi-v1.16.0-rc1-090e22da/README_zh.md) · [无 WiFi 版](../firmware固件/built已编译固件/PX4/OpenblESP32S3-full-nowifi-v1.16.0-rc1-090e22da/README_zh.md)
 
-dual02 provides native USB MAVLink and onboard WiFi UDP. QGC can use the serial port directly or listen on WiFi UDP `14550`. Leave the serial port available for QGC when connecting directly. The tool below provides wired forwarding. [dual02 connection guide](../firmware固件/built已编译固件/PX4/OpenblESP32S3-wifi-dual02/README.md)
+Both PX4 full builds support native USB MAVLink. The WiFi build can also reach QGC on UDP `14550`. For a direct connection, QGC opens the serial port. For wired forwarding, the bridge below opens it. [WiFi guide](../firmware固件/built已编译固件/PX4/OpenblESP32S3-full-wifi-v1.16.0-rc1-090e22da/README.md) · [No-WiFi guide](../firmware固件/built已编译固件/PX4/OpenblESP32S3-full-nowifi-v1.16.0-rc1-090e22da/README.md)
 
 ## `mavlink_udp_bridge.py` — USB CDC ↔ UDP 转发（给 QGC 用）
 
