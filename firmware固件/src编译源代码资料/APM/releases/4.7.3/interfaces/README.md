@@ -1,8 +1,8 @@
 # OpenblESP32S3 · ArduCopter 4.7.3 接口 / Interfaces
 
-`OpenblS3-USB-r1` 是已完成 USB 和 WiFi 台架验证的版本。`OpenblS3-USB-I2C-r2` 增加 SPL06、第二路 BMP280 探测、I²C 罗盘和光流驱动。两版都基于 4.7.3 spoolfix1，下表适用于两版。
+当前 `OpenblS3-USB-I2C-r3` 基于 4.7.3 spoolfix1，与 PX4 full 使用相同的硬件 GPIO 接线。r2 起包含 SPL06、第二路 BMP280 探测、I²C 罗盘和光流驱动。USB 和 WiFi 双链路在 r1 上完成台架验证。
 
-`OpenblS3-USB-r1` is the version bench-tested over USB and WiFi. `OpenblS3-USB-I2C-r2` adds SPL06, BMP280 probing on the second bus, I²C compasses and optical flow. Both versions build on 4.7.3 spoolfix1 and use the interface mapping below.
+The current `OpenblS3-USB-I2C-r3` build is based on 4.7.3 spoolfix1 and uses the same GPIO wiring as PX4 full. SPL06, second-bus BMP280 probing, I²C compasses and optical flow were introduced in r2. USB and WiFi were bench-tested together on r1.
 
 ## SERIAL 接口 / SERIAL ports
 
@@ -11,13 +11,13 @@
 | `SERIAL0` | UART0 遥测 / UART0 telemetry | TX GPIO43 / RX GPIO44 | MAVLink 2 · 115200 baud |
 | `SERIAL1` | WiFi AP | `192.168.4.1:14550/UDP` | MAVLink 2 · UDP |
 | `SERIAL2` | UART2 遥测 / UART2 telemetry | TX GPIO21 / RX GPIO12 | MAVLink 2 · 57600 baud |
-| `SERIAL3` | UART1 GPS | TX GPIO18 / RX GPIO17 | GPS · 230400 baud |
+| `SERIAL3` | UART1 GPS | TX GPIO17 / RX GPIO18 | GPS · 230400 baud |
 | `SERIAL5` | 原生 USB CDC / Native USB CDC | VID:PID `303A:1001` · `MI_00` | MAVLink 2 · USB |
 | `SERIAL4`、`SERIAL6`、`SERIAL7` | 空槽 / Empty slots | 无板端接口 / No board connection | — |
 
-TX/RX 以飞控为准。接 3.3 V TTL 串口时交叉连接 TX/RX 并共地。UART1 按 APM 表中的方向接线，使用 UART2 前确认板上 GPIO21 的引出位置。默认 `SERIALx_BAUD` 分别是 `SERIAL0_BAUD=115`、`SERIAL2_BAUD=57` 和 `SERIAL3_BAUD=230`。
+TX/RX 以飞控为准。接 3.3 V TTL 串口时交叉连接 TX/RX 并共地。上表为 r3 接法。早期 APM r1 和 r2 的 UART1 是 TX `GPIO18`、RX `GPIO17`，升级 r3 时请核对 GPS 接线。使用 UART2 前确认 GPIO21 的引出位置。默认速率参数是 `SERIAL0_BAUD=115`、`SERIAL2_BAUD=57`、`SERIAL3_BAUD=230`。
 
-TX/RX are from the flight controller’s perspective. For 3.3 V TTL, cross TX/RX and share ground. Wire UART1 as shown for APM and confirm the GPIO21 breakout before using UART2. The default baud parameters are `SERIAL0_BAUD=115`, `SERIAL2_BAUD=57` and `SERIAL3_BAUD=230`.
+TX/RX are from the flight controller’s perspective. For 3.3 V TTL, cross TX/RX and share ground. The table shows r3 wiring. Earlier APM r1 and r2 used TX `GPIO18` and RX `GPIO17` for UART1. Check GPS wiring when upgrading to r3. Confirm the GPIO21 breakout before using UART2. The default baud parameters are `SERIAL0_BAUD=115`, `SERIAL2_BAUD=57` and `SERIAL3_BAUD=230`.
 
 Windows 枚举的 COM 号可能变化。台架上 `MI_00` 是地面站使用的 COM64 数据口，`MI_02` 是同一芯片的 COM65 JTAG 接口。USB CDC 的波特率设置不改变实际 USB 传输速率。若保存过的参数禁用了 `SERIAL5_PROTOCOL`，可通过 WiFi 将它设为 `2` 后重启。默认 MAVLink 实例按 `SERIAL0`、`SERIAL1`、`SERIAL2`、`SERIAL5` 排序。修改协议可能影响 `MAVn_*` 编号。
 
@@ -35,7 +35,7 @@ Join the flight controller’s WiFi AP. The factory SSID and password are both `
 
 The voltage input is GPIO2 (ADC1_CH1). Fresh parameters default to `BATT_MONITOR=3`, `BATT_VOLT_PIN=2`, `BATT_VOLT_MULT=1.0` and `BATT_VLT_OFFSET=0`. Measure at the battery-side input of the divider. The firmware computes pack voltage as `(GPIO2 voltage × 11 − BATT_VLT_OFFSET) × BATT_VOLT_MULT`. With zero offset, multiply the old multiplier by the meter reading divided by the ground station reading. Saved calibration values take precedence. Check thresholds such as `BATT_LOW_VOLT` against the actual cell count before using the battery.
 
-## I²C 传感器（r2） / I²C sensors (r2)
+## I²C 传感器（r2、r3） / I²C sensors (r2 and r3)
 
 | 总线 / Bus | 引脚 / Pins | 控制方式 / Controller | 频率 / Clock |
 | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ Both buses probe I²C compasses at the addresses supported by each driver. The b
 | Bosch | BMM150、BMM350 |
 | NXP / Freescale | MAG3110 |
 
-## 光流（r2） / Optical flow (r2)
+## 光流（r2、r3） / Optical flow (r2 and r3)
 
 出厂 `FLOW_TYPE=0`。接入模块后选择下表类型并重启。需要 UART 的模块可使用 `SERIAL2` 或 `SERIAL3`，将对应端口从原先的遥测或 GPS 协议改为模块协议。
 
@@ -87,13 +87,14 @@ Both buses probe I²C compasses at the addresses supported by each driver. The b
 Use separate ArduPilot and ESP-IDF source trees. ArduPilot is pinned to `d9c5097c3d8333435712ffed86bca8ce00c4bb46`, ESP-IDF to `cc3203dc4f087ab41b434afff1ed7520c6d90993` (5.3.1), and Xtensa GCC to `esp-13.2.0_20240530` (13.2.0). Populate the dependencies listed in the package’s `source-revisions.json` and activate the IDF toolchain for each tree before building.
 
 ```bash
-JOBS=16 bash build.sh /path/to/ardupilot-r1
+JOBS=16 bash build.sh /path/to/ardupilot-r3 i2c-r3
 JOBS=16 bash build.sh /path/to/ardupilot-r2 i2c-r2
+JOBS=16 bash build.sh /path/to/ardupilot-r1
 ```
 
-脚本复用 spoolfix1、有刷默认值、本板 USB 驱动及 IDF USB 分配检查补丁。r2 额外启用传感器并修正软件 I²C 的错误返回、STOP 和重复 START。两版都关闭应用日志通道，让 USB 和 UART0 用于协议通信。产物在各自源码树的 `build/esp32s3Openbl/esp-idf_build/`。
+脚本复用 spoolfix1、有刷默认值、本板 USB 驱动及 IDF USB 分配检查补丁。r2 起启用传感器并修正软件 I²C 的错误返回、STOP 和重复 START。r3 的板级补丁将 UART1 定义为 TX `GPIO17`、RX `GPIO18`。各版本关闭应用日志通道，让 USB 和 UART0 用于协议通信。产物在各自源码树的 `build/esp32s3Openbl/esp-idf_build/`。[r3 板级补丁](i2c-r3/board.patch)
 
-The script reuses the spoolfix1, brushed defaults, board USB driver and IDF USB allocation patches. r2 also enables the sensors and fixes software I²C error reporting, STOP and repeated START. Both builds disable application consoles so USB and UART0 can carry protocol data. Outputs are under `build/esp32s3Openbl/esp-idf_build/` in each source tree.
+The script reuses the spoolfix1, brushed defaults, board USB driver and IDF USB allocation patches. r2 introduced sensor support and fixes for software I²C error reporting, STOP and repeated START. The r3 board patch sets UART1 to TX `GPIO17` and RX `GPIO18`. The builds disable application consoles so USB and UART0 can carry protocol data. Outputs are under `build/esp32s3Openbl/esp-idf_build/` in each source tree. [r3 board patch](i2c-r3/board.patch)
 
 ## 验证 / Validation
 
@@ -101,9 +102,9 @@ r1 实板上，USB 和 WiFi UDP 同时传输，两路都完整读取 884 项参�
 
 On the r1 board, USB and WiFi UDP operated simultaneously and each retrieved all 884 parameters. Cross-link parameter writes, independent reconnects and voltage offset persistence were checked. Throttle and pitch inputs were verified over both links with the board disarmed. External bidirectional tests for the three UARTs, meter comparison and armed motor output remain pending.
 
-r2 已通过交叉编译、驱动与启动探测静态核验、43 项 spoolfix1 主机回归和 19 项软件 I²C 主机回归。模块接线后的识别和数据读取待实测。候选包内的 `build-verification.json` 记录编译、探测及每段镜像的 SHA-256，`SHA256SUMS` 用于解压后校验。
+r3 已通过交叉编译、驱动和启动探测静态核验、43 项 spoolfix1 主机回归及 19 项软件 I²C 主机回归。镜像中的 UART、I²C、ADC 和 PWM 引脚与两版 PX4 full 的板级配置一致。r3 的实板启动、GPS 收发、模块识别和读数待测。包内 `build-verification.json` 记录核验结果，`SHA256SUMS` 用于解压后校验。
 
-r2 passed cross-compilation, static verification of drivers and startup probes, 43 spoolfix1 host checks and 19 software I²C host checks. Module detection and readings after wiring await hardware tests. The candidate package’s `build-verification.json` records build, probe and flash-image SHA-256 details. Use `SHA256SUMS` to verify the extracted files.
+r3 passed cross-compilation, static driver and startup probe verification, 43 spoolfix1 host checks and 19 software I²C host checks. The image’s UART, I²C, ADC and PWM pin assignments match both PX4 full builds. r3 hardware boot, GPS traffic, module detection and readings remain pending. The package contains `build-verification.json` and `SHA256SUMS` for verification.
 
 ## 整片烧录 / Full-chip installation
 

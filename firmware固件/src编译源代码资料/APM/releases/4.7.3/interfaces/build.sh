@@ -2,10 +2,10 @@
 set -euo pipefail
 
 : "${IDF_PATH:?Activate a private copy of ESP-IDF 5.3.1 first}"
-source_dir=$(realpath "${1:?Usage: bash build.sh ARDUPILOT_SOURCE_DIR [usb-r1|i2c-r2]}")
+source_dir=$(realpath "${1:?Usage: bash build.sh ARDUPILOT_SOURCE_DIR [usb-r1|i2c-r2|i2c-r3]}")
 variant=${2:-usb-r1}
 case "$variant" in
-    usb-r1|i2c-r2) ;;
+    usb-r1|i2c-r2|i2c-r3) ;;
     *) printf 'Unknown build variant: %s\n' "$variant" >&2; exit 2 ;;
 esac
 interfaces_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
@@ -55,11 +55,17 @@ cp -- "$apm_dir/esp32s3Openbl/hwdef.dat" "$apm_dir/esp32s3Openbl/defaults.parm" 
 cp -- "$interfaces_dir/sdkconfig.defaults" "$board_dir/"
 cp -- "$interfaces_dir/extra-hwdef.dat" "$source_dir/openbl/extra-hwdef.dat"
 extra_hwdef=openbl/extra-hwdef.dat
-if [[ "$variant" == i2c-r2 ]]; then
+if [[ "$variant" != usb-r1 ]]; then
     apply_patch "$source_dir" "$interfaces_dir/i2c-r2/ardupilot.patch"
     mkdir -p -- "$source_dir/openbl/i2c-r2"
     extra_hwdef=openbl/i2c-r2/extra-hwdef.dat
     cp -- "$interfaces_dir/i2c-r2/extra-hwdef.dat" "$source_dir/$extra_hwdef"
+fi
+if [[ "$variant" == i2c-r3 ]]; then
+    apply_patch "$source_dir" "$interfaces_dir/i2c-r3/board.patch"
+    mkdir -p -- "$source_dir/openbl/i2c-r3"
+    extra_hwdef=openbl/i2c-r3/extra-hwdef.dat
+    cp -- "$interfaces_dir/i2c-r3/extra-hwdef.dat" "$source_dir/$extra_hwdef"
 fi
 
 cd -- "$source_dir"

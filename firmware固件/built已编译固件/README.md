@@ -19,7 +19,7 @@ Each kit contains the bootloader (`0x0`), partition table (`0x8000`), applicatio
 
 | Release 标签<br>Tag | 烧录说明<br>Flash guide | 下载<br>Download |
 |---|---|---|
-| `apm-4.7.3-usb-i2c-r2` | [ArduCopter 4.7.3 USB I²C r2 预览版<br>ArduCopter 4.7.3 USB I²C r2 preview](APM/ArduCopter-4.7.3-usb-i2c-r2/README.md) | [GitHub](https://github.com/YangYangyou-Zhang/OpenblESP32S3/releases/tag/apm-4.7.3-usb-i2c-r2) · [Gitee](https://gitee.com/zhangyangyangyou/OpenblESP32S3/releases/tag/apm-4.7.3-usb-i2c-r2) |
+| `apm-4.7.3-usb-i2c-r3` | [ArduCopter 4.7.3 USB I²C r3 预览版<br>ArduCopter 4.7.3 USB I²C r3 preview](APM/ArduCopter-4.7.3-usb-i2c-r3/README.md) | [GitHub](https://github.com/YangYangyou-Zhang/OpenblESP32S3/releases/tag/apm-4.7.3-usb-i2c-r3) · [Gitee](https://gitee.com/zhangyangyangyou/OpenblESP32S3/releases/tag/apm-4.7.3-usb-i2c-r3) |
 | `apm-4.7.3-spoolfix1` | [ArduCopter 4.7.3](APM/ArduCopter-4.7.3-d9c5097c-spoolfix1/README.md) | [GitHub](https://github.com/YangYangyou-Zhang/OpenblESP32S3/releases/tag/apm-4.7.3-spoolfix1) · [Gitee](https://gitee.com/zhangyangyangyou/OpenblESP32S3/releases/tag/apm-4.7.3-spoolfix1) |
 | `apm-4.7.0-beta7-spoolfix1` | [ArduCopter 4.7.0-beta7](APM/ArduCopter-4.7.0-beta7-97775f82-spoolfix1/README.md) | [GitHub](https://github.com/YangYangyou-Zhang/OpenblESP32S3/releases/tag/apm-4.7.0-beta7-spoolfix1) · [Gitee](https://gitee.com/zhangyangyangyou/OpenblESP32S3/releases/tag/apm-4.7.0-beta7-spoolfix1) |
 

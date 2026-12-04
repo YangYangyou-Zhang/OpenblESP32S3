@@ -1,6 +1,6 @@
 {
   "target": "esp32s3Openbl",
-  "firmware_string": "ArduCopter V4.7.3 OpenblS3-USB-I2C-r2 (d9c5097c)",
+  "firmware_string": "ArduCopter V4.7.3 OpenblS3-USB-I2C-r3 (d9c5097c)",
   "base_revision": "d9c5097c3d8333435712ffed86bca8ce00c4bb46",
   "idf_revision": "cc3203dc4f087ab41b434afff1ed7520c6d90993",
   "idf_version_from_images": "v5.3.1-cc3203dc4f",
@@ -19,7 +19,7 @@
     "0x0": {
       "file": "bootloader/bootloader.bin",
       "size": 19520,
-      "sha256": "dc24017593532e8faa9ce086858ba0c027bab0ad6467633589d286c3eccbb468"
+      "sha256": "af367aebfe0c30fdc49b3986718988f6d61eef5db96379292b0b0a9f65ad3010"
     },
     "0x10000": {
       "file": "partition_table/partition-table.bin",
@@ -29,7 +29,7 @@
     "0x20000": {
       "file": "ardupilot.bin",
       "size": 1720400,
-      "sha256": "e0cd48a80e00035140ff063dd7ffffe191ba874b0692bc0ff7038fd65d2ed7b7"
+      "sha256": "db8f40224842f7e61d3d79f04caf34ae06609256eaa19f65fa0f37e76be9a7be"
     }
   },
   "partitions": {
@@ -66,7 +66,7 @@
   "partition_table_matches_r1": true,
   "esp_images_checksum_and_appended_sha256_verified": true,
   "partition_table_md5_verified": true,
-  "elf_sha256": "3b2a3e321383c485a60077dcc3c068b9a318150806f73530b9fdbd93939f2878",
+  "elf_sha256": "8ce30c8e880d9032d12893bbcdb3e792b1a8210dabcd80be7aee6a861d1c2c83",
   "linker_static_memory": {
     "dram_data": 0,
     "dram_bss": 0,
@@ -201,20 +201,20 @@
       {
         "serial": 0,
         "uart": 0,
-        "tx_gpio": 43,
-        "rx_gpio": 44
+        "rx_gpio": 44,
+        "tx_gpio": 43
       },
       {
         "serial": 3,
         "uart": 1,
-        "tx_gpio": 18,
-        "rx_gpio": 17
+        "rx_gpio": 18,
+        "tx_gpio": 17
       },
       {
         "serial": 2,
         "uart": 2,
-        "tx_gpio": 21,
-        "rx_gpio": 12
+        "rx_gpio": 12,
+        "tx_gpio": 21
       }
     ],
     "battery": {
@@ -227,6 +227,28 @@
       "voltage_offset": 0.0
     }
   },
+  "gpio_parity_with_px4": {
+    "px4_variants": [
+      "full-wifi",
+      "full-nowifi"
+    ],
+    "uart_i2c_adc_pwm_matched": true,
+    "pwm_gpio_by_output": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "esp32s3_native_usb": {
+      "d_minus_gpio": 19,
+      "d_plus_gpio": 20
+    },
+    "active_pulse_receiver_gpio": null
+  },
   "optical_flow_default_type": 0,
   "takeoff_check": {
     "size": 163,
@@ -234,15 +256,17 @@
     "same_patched_source_as_r1_sha256": "14debaaa0b1031acfc0a53142327baabbf8bd2ab0ef84a4968863a89e2b2e31d"
   },
   "spoolfix1_host_checks_passed": 43,
-  "physical_board_tests": "pending for r2",
+  "physical_board_tests": "pending for r3",
   "source_input_sha256": {
-    "build.sh": "0dc744226419f5cc4052f61beb637cabd9c6a49300da51d2eb17805be65e698e",
+    "build.sh": "4bd5a64fe1e1b241423e169d80d5d21b7f47c396dab002f2e5a25ee9b0fd2481",
     "ardupilot.patch": "bc1381d35502e5e40c43d206fc447bcf50eb87588d49d7f59f99c0a0788ebd5a",
     "esp-idf.patch": "c6ddffc2cef624a2dd0da324defbabb6e186518067b581d7ca7627e18b66f845",
     "extra-hwdef.dat": "805c8cbae8bd0ed3b18444c9749d2740f901b47ae1fbea7ef14f6fd750a31267",
     "sdkconfig.defaults": "f64e0555e80725a7d4e1cd7ed0682ccade62fbe783320bc80a5bc9a12810d802",
     "i2c-r2/ardupilot.patch": "12d0a80e2c877edf3961580793709718a824e010819722ad64b667e09c0061e8",
-    "i2c-r2/extra-hwdef.dat": "17f858e1f081893ec286626d8b988d02a83a667c46ad56016fd8f0947346bf73"
+    "i2c-r2/extra-hwdef.dat": "17f858e1f081893ec286626d8b988d02a83a667c46ad56016fd8f0947346bf73",
+    "i2c-r3/board.patch": "1d528a96ae5da9e32f16267bdb8ef3367090a51742bab65d61bf68b5af64741e",
+    "i2c-r3/extra-hwdef.dat": "af5aa5938426dc39240898b86c39882903c711573e97996d37ce258713985b96"
   },
   "software_i2c_host_regression": {
     "passed": 19,
