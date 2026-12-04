@@ -1,0 +1,40 @@
+include ../extra-hwdef.dat
+undef AP_CUSTOM_FIRMWARE_STRING
+define AP_CUSTOM_FIRMWARE_STRING "ArduCopter V4.7.3 OpenblS3-USB-I2C-r2"
+
+# Preserve the board's pin order and mark its external connector for auto-probing.
+undef ESP32_I2CBUS
+ESP32_I2CBUS I2C_NUM_0 GPIO_NUM_11 GPIO_NUM_10 400*KHZ true  true
+ESP32_I2CBUS I2C_NUM_1 GPIO_NUM_40 GPIO_NUM_41 100*KHZ false false
+
+# The board hwdef already probes BMP280 on I2C0 at both addresses.
+BARO SPL06  I2C:0:0x76
+BARO SPL06  I2C:0:0x77
+BARO BMP280 I2C:1:0x76
+BARO BMP280 I2C:1:0x77
+BARO SPL06  I2C:1:0x76
+BARO SPL06  I2C:1:0x77
+
+# Use the standard automatic probes on both buses, with additional board probes below.
+define AP_COMPASS_I2C_BACKEND_DEFAULT_ENABLED 1
+define AP_COMPASS_IIS2MDC_ENABLED 1
+define AP_COMPASS_ICM20948_ENABLED 0
+define AP_COMPASS_LSM303D_ENABLED 0
+define AP_COMPASS_LSM9DS1_ENABLED 0
+
+# Extend the internal bus probes to include the drivers normally tried only externally.
+COMPASS QMC5883L I2C:0:0x0D false HAL_COMPASS_QMC5883L_ORIENTATION_INTERNAL
+COMPASS QMC5883P I2C:0:0x2C false HAL_COMPASS_QMC5883P_ORIENTATION_INTERNAL
+COMPASS IIS2MDC I2C:0:0x1E false HAL_COMPASS_IIS2MDC_ORIENTATION_INTERNAL
+COMPASS MMC5XX3 I2C:0:0x30 false ROTATION_NONE
+COMPASS BMM150 I2C:0:0x10 false ROTATION_NONE
+COMPASS BMM150 I2C:0:0x11 false ROTATION_NONE
+COMPASS BMM150 I2C:0:0x12 false ROTATION_NONE
+COMPASS BMM150 I2C:0:0x13 false ROTATION_NONE
+COMPASS AK8963 I2C:ALL:0x0C ROTATION_NONE
+COMPASS MAG3110 I2C:ALL:0x0E ROTATION_NONE
+
+# The standard flow backends use the external I2C connector, a UART or MAVLink.
+# FLOW_TYPE defaults to None, so boot does not search for a flow sensor until selected.
+define AP_OPTICALFLOW_ENABLED 1
+define AP_OPTICALFLOW_PIXART_ENABLED 0

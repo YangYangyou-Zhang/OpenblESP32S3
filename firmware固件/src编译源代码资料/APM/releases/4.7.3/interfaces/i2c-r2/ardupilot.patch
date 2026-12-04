@@ -1,0 +1,363 @@
+diff --git a/libraries/AP_HAL/board/esp32.h b/libraries/AP_HAL/board/esp32.h
+--- a/libraries/AP_HAL/board/esp32.h
++++ b/libraries/AP_HAL/board/esp32.h
+@@ -107,7 +107,9 @@
+ //turn off a bunch of advanced plane scheduler table things. see Plane.cpp
+ #define AP_ADVANCEDFAILSAFE_ENABLED 0
+ #define AP_ICENGINE_ENABLED 0
++#ifndef AP_OPTICALFLOW_ENABLED
+ #define AP_OPTICALFLOW_ENABLED 0
++#endif
+ #define AP_RPM_ENABLED 0
+ #define AP_AIRSPEED_AUTOCAL_ENABLE 0
+ #define HAL_MOUNT_ENABLED 0
+diff --git a/libraries/AP_HAL_ESP32/I2CDevice.cpp b/libraries/AP_HAL_ESP32/I2CDevice.cpp
+--- a/libraries/AP_HAL_ESP32/I2CDevice.cpp
++++ b/libraries/AP_HAL_ESP32/I2CDevice.cpp
+@@ -85,23 +85,13 @@
+ 
+     bool result = false;
+     if (bus.soft) {
+-        uint8_t flag_wr = (recv_len == 0 || recv == nullptr) ? I2C_NOSTOP : 0;
+-        if (send_len != 0 && send != nullptr) {
+-            //tx with optional rx (after tx)
+-            i2c_write_bytes(&bus.sw_handle,
+-                            _address,
+-                            send,
+-                            send_len,
+-                            flag_wr);
++        const bool read = recv != nullptr && recv_len != 0;
++        // Keep the bus active only when a read follows the write.
++        if (send != nullptr && send_len != 0 &&
++            i2c_write_bytes(&bus.sw_handle, _address, send, send_len, read ? I2C_NOSTOP : 0) != 0) {
++            return false;
+         }
+-        if (recv_len != 0 && recv != nullptr) {
+-            //rx only or rx after tx
+-            //rx separated from tx by (re)start
+-            i2c_read_bytes(&bus.sw_handle,
+-                           _address,
+-                           (uint8_t *)recv, recv_len, 0);
+-        }
+-        result = true; //TODO check all
++        return !read || i2c_read_bytes(&bus.sw_handle, _address, recv, recv_len, 0) == 0;
+     } else {
+         i2c_cmd_handle_t cmd = i2c_cmd_link_create();
+         if (send_len != 0 && send != nullptr) {
+diff --git a/libraries/AP_HAL_ESP32/i2c_sw.c b/libraries/AP_HAL_ESP32/i2c_sw.c
+--- a/libraries/AP_HAL_ESP32/i2c_sw.c
++++ b/libraries/AP_HAL_ESP32/i2c_sw.c
+@@ -105,7 +105,7 @@
+ static int _i2c_write_byte(_i2c_bus_t* bus, uint8_t byte);
+ static int _i2c_read_byte(_i2c_bus_t* bus, uint8_t* byte, bool ack);
+ static int _i2c_arbitration_lost(_i2c_bus_t* bus, const char* func);
+-static void _i2c_abort(_i2c_bus_t* bus, const char* func);
++static void _i2c_abort(_i2c_bus_t* bus, int error);
+ static void _i2c_clear(_i2c_bus_t* bus);
+ 
+ /* implementation of i2c interface */
+@@ -187,16 +187,16 @@
+             if ((res = _i2c_write_byte(bus, addr1)) != 0 ||
+                 (res = _i2c_write_byte(bus, addr2)) != 0) {
+                 /* abort transfer */
+-                _i2c_abort(bus, __func__);
+-                return -ENXIO;
++                _i2c_abort(bus, res);
++                return res == -EIO ? -ENXIO : res;
+             }
+         }
+         else {
+             /* send address byte with read flag */
+             if ((res = _i2c_write_byte(bus, (addr << 1 | I2C_READ))) != 0) {
+                 /* abort transfer */
+-                _i2c_abort(bus, __func__);
+-                return -ENXIO;
++                _i2c_abort(bus, res);
++                return res == -EIO ? -ENXIO : res;
+             }
+         }
+     }
+@@ -205,7 +205,7 @@
+     for (unsigned int i = 0; i < len; i++) {
+         if ((res = _i2c_read_byte(bus, &(((uint8_t*)data)[i]), i < len-1)) != 0) {
+             /* abort transfer */
+-            _i2c_abort(bus, __func__);
++            _i2c_abort(bus, res);
+             return res;
+         }
+     }
+@@ -239,16 +239,16 @@
+             if ((res = _i2c_write_byte(bus, addr1)) != 0 ||
+                 (res = _i2c_write_byte(bus, addr2)) != 0) {
+                 /* abort transfer */
+-                _i2c_abort(bus, __func__);
+-                return -ENXIO;
++                _i2c_abort(bus, res);
++                return res == -EIO ? -ENXIO : res;
+             }
+         }
+         else {
+             /* send address byte without read flag */
+             if ((res = _i2c_write_byte(bus, addr << 1)) != 0) {
+                 /* abort transfer */
+-                _i2c_abort(bus, __func__);
+-                return -ENXIO;
++                _i2c_abort(bus, res);
++                return res == -EIO ? -ENXIO : res;
+             }
+         }
+     }
+@@ -257,7 +257,7 @@
+     for (unsigned int i = 0; i < len; i++) {
+         if ((res = _i2c_write_byte(bus, ((uint8_t*)data)[i])) != 0) {
+             /* abort transfer */
+-            _i2c_abort(bus, __func__);
++            _i2c_abort(bus, res);
+             return res;
+         }
+     }
+@@ -374,9 +374,13 @@
+     }
+ }
+ 
+-static void _i2c_abort(_i2c_bus_t* bus, const char* func)
+-{
+-    //DEBUG("%s: dev=%u\n", func, bus->dev);
++static void _i2c_abort(_i2c_bus_t* bus, int error)
++{
++    /* A slave NACK leaves the master in control of the bus. */
++    if (error == -EIO) {
++        _i2c_stop_cond(bus);
++        return;
++    }
+ 
+     /* reset SCL and SDA to passive HIGH (floating and pulled-up) */
+     _i2c_sda_high(bus);
+@@ -404,6 +408,15 @@
+     _i2c_clear(bus);
+ 
+     return -EAGAIN;
++}
++
++static inline bool _i2c_wait_scl_high(_i2c_bus_t* bus)
++{
++    uint32_t stretch = I2C_CLOCK_STRETCH;
++    while (stretch && !_i2c_scl_read(bus)) {
++        stretch--;
++    }
++    return stretch != 0;
+ }
+ 
+ static IRAM_ATTR int _i2c_start_cond(_i2c_bus_t* bus)
+@@ -414,30 +427,19 @@
+      * on exit : SDA and SCL are actively driven to low
+      */
+ 
+-    int res = 0;
+-
+     if (bus->started) {
+-        /* prepare the repeated start condition */
+-
+-        /* SDA = passive HIGH (floating and pulled-up) */
++        /* Release SDA before SCL for a repeated START. */
+         _i2c_sda_high(bus);
+-
+-        /* t_VD;DAT not necessary */
+-        /* _i2c_delay(bus); */
+-
+-        /* SCL = passive HIGH (floating and pulled-up) */
+         _i2c_scl_high(bus);
+-
+-        /* clock stretching, wait as long as clock is driven to low by the slave */
+-        uint32_t stretch = I2C_CLOCK_STRETCH;
+-        while (stretch && !_i2c_scl_read(bus)) {
+-            stretch--;
+-        }
+-        if (stretch == 0) {
+-            //DEBUG("%s: clock stretching timeout dev=%u\n", __func__, bus->dev);
+-            res = -ETIMEDOUT;
+-        }
+-
++    }
++
++    /* Either kind of START requires SCL to be high before pulling SDA low. */
++    if (!_i2c_wait_scl_high(bus)) {
++        _i2c_abort(bus, -ETIMEDOUT);
++        return -ETIMEDOUT;
++    }
++
++    if (bus->started) {
+         /* wait t_SU;STA - set-up time for a repeated START condition */
+         /* min. in us: 4.7 (SM), 0.6 (FM), 0.26 (FPM), 0.16 (HSM); no max. */
+         _i2c_delay(bus);
+@@ -462,7 +464,7 @@
+     /* needed for repeated start condition */
+     bus->started = true;
+ 
+-    return res;
++    return 0;
+ }
+ 
+ static IRAM_ATTR int _i2c_stop_cond(_i2c_bus_t* bus)
+@@ -473,8 +475,6 @@
+      * on exit : SCL and SDA are set to be floating and pulled-up to high
+      */
+ 
+-    int res = 0;
+-
+     /* begin the STOP condition: SDA = active LOW */
+     _i2c_sda_low(bus);
+ 
+@@ -484,16 +484,7 @@
+ 
+     /* SCL = passive HIGH (floating and pulled up) while SDA = active LOW */
+     _i2c_scl_high(bus);
+-
+-    /* clock stretching, wait as long as clock is driven to low by the slave */
+-    uint32_t stretch = I2C_CLOCK_STRETCH;
+-    while (stretch && !_i2c_scl_read(bus)) {
+-        stretch--;
+-    }
+-    if (stretch == 0) {
+-        //DEBUG("%s: clock stretching timeout dev=%u\n", __func__, bus->dev);
+-        res = -ETIMEDOUT;
+-    }
++    const bool clock_high = _i2c_wait_scl_high(bus);
+ 
+     /* wait t_SU;STO - hold time STOP condition, */
+     /* min. in us: 4.0 (SM), 0.6 (FM), 0.26 (FPM), 0.16 (HSM); no max. */
+@@ -510,13 +501,17 @@
+     _i2c_delay(bus);
+     /* one additional delay */
+     _i2c_delay(bus);
++
++    if (!clock_high) {
++        return -ETIMEDOUT;
++    }
+ 
+     /* if SDA is low, arbitration is lost and someone else is driving the bus */
+     if (_i2c_sda_read(bus) == 0) {
+         return _i2c_arbitration_lost(bus, __func__);
+     }
+ 
+-    return res;
++    return 0;
+ }
+ 
+ static IRAM_ATTR int _i2c_write_bit(_i2c_bus_t* bus, bool bit)
+@@ -524,10 +519,8 @@
+     /*
+      * send one bit
+      * on entry: SCL is active low, SDA can be changed
+-     * on exit : SCL is active low, SDA can be changed
++     * on success: SCL is active low, SDA can be changed
+      */
+-
+-    int res = 0;
+ 
+     /* SDA = bit */
+     if (bit) {
+@@ -548,14 +541,8 @@
+     /* min. in us: 4 (SM), 0.6 (FM), 0.26 (FPM), 0.09 (HSM); no max. */
+     _i2c_delay(bus);
+ 
+-    /* clock stretching, wait as long as clock is driven low by the slave */
+-    uint32_t stretch = I2C_CLOCK_STRETCH;
+-    while (stretch && !_i2c_scl_read(bus)) {
+-        stretch--;
+-    }
+-    if (stretch == 0) {
+-        //DEBUG("%s: clock stretching timeout dev=%u\n", __func__, bus->dev);
+-        res = -ETIMEDOUT;
++    if (!_i2c_wait_scl_high(bus)) {
++        return -ETIMEDOUT;
+     }
+ 
+     /* if SCL is high, now data is valid */
+@@ -567,17 +554,15 @@
+     /* SCL = active LOW to allow next SDA change */
+     _i2c_scl_low(bus);
+ 
+-    return res;
++    return 0;
+ }
+ 
+ static IRAM_ATTR int _i2c_read_bit(_i2c_bus_t* bus, bool* bit)
+ {
+     /* read one bit
+      * on entry: SCL is active low, SDA can be changed
+-     * on exit : SCL is active low, SDA can be changed
++     * on success: SCL is active low, SDA can be changed
+      */
+-
+-    int res = 0;
+ 
+     /* SDA = passive HIGH (floating and pulled-up) to let the slave drive data */
+     _i2c_sda_high(bus);
+@@ -589,14 +574,8 @@
+     /* SCL = passive HIGH (floating and pulled-up), SDA value is available */
+     _i2c_scl_high(bus);
+ 
+-    /* clock stretching, wait as long as clock is driven to low by the slave */
+-    uint32_t stretch = I2C_CLOCK_STRETCH;
+-    while (stretch && !_i2c_scl_read(bus)) {
+-        stretch--;
+-    }
+-    if (stretch == 0) {
+-        //DEBUG("%s: clock stretching timeout dev=%u\n", __func__, bus->dev);
+-        res = -ETIMEDOUT;
++    if (!_i2c_wait_scl_high(bus)) {
++        return -ETIMEDOUT;
+     }
+ 
+     /* wait t_HIGH - time for the slave to read SDA */
+@@ -609,7 +588,7 @@
+     /* SCL = active LOW to allow next SDA change */
+     _i2c_scl_low(bus);
+ 
+-    return res;
++    return 0;
+ }
+ 
+ static IRAM_ATTR int _i2c_write_byte(_i2c_bus_t* bus, uint8_t byte)
+@@ -638,6 +617,7 @@
+ 
+ static IRAM_ATTR int _i2c_read_byte(_i2c_bus_t* bus, uint8_t *byte, bool ack)
+ {
++    uint8_t value = 0;
+     bool bit;
+ 
+     /* read the byte */
+@@ -646,13 +626,12 @@
+         if (res != 0) {
+             return res;
+         }
+-        *byte = (*byte << 1) | (bit ? 1 : 0);
+-    }
++        value = (value << 1) | (bit ? 1 : 0);
++    }
++    *byte = value;
+ 
+     /* write acknowledgement flag */
+-    _i2c_write_bit(bus, !ack);
+-
+-    return 0;
++    return _i2c_write_bit(bus, !ack);
+ }
+ 
+ int i2c_read_regs(_i2c_bus_t* bus, uint16_t addr, uint16_t reg,
+diff --git a/libraries/AP_HAL_ESP32/hwdef/scripts/esp32_hwdef.py b/libraries/AP_HAL_ESP32/hwdef/scripts/esp32_hwdef.py
+--- a/libraries/AP_HAL_ESP32/hwdef/scripts/esp32_hwdef.py
++++ b/libraries/AP_HAL_ESP32/hwdef/scripts/esp32_hwdef.py
+@@ -84,6 +84,11 @@
+             self.process_line_esp32_sdspi(line, depth, a)
+ 
+         super(ESP32HWDef, self).process_line(line, depth)
++
++    def process_line_undef(self, line, depth, a):
++        if 'ESP32_I2CBUS' in a[1:]:
++            self.esp32_i2cbus.clear()
++        super().process_line_undef(line, depth, a)
+ 
+     # ESP32_I2CBUS support:
+     def process_line_esp32_i2cbus(self, line, depth, a):

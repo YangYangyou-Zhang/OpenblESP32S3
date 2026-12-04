@@ -21,6 +21,7 @@ Each PX4 kit uses a full-chip erase and writes a matched bootloader, partition t
 
 ### ArduPilot
 
+- **ArduCopter 4.7.3 USB I²C r2 preview** adds SPL06 and BMP280 probing on both I²C buses, 15 I²C compass backends and 5 optical flow backends. Cross-build, static checks and host regressions passed. Hardware testing of r2 remains pending. [Downloads and flash guide](firmware固件/built已编译固件/APM/ArduCopter-4.7.3-usb-i2c-r2/README.md) · [USB, WiFi, UART and sensor configuration](firmware固件/src编译源代码资料/APM/releases/4.7.3/interfaces/README.md)
 - **ArduCopter 4.7.3 spoolfix1** fixes the ground-idle release when ESC telemetry is unavailable. All 43 host checks passed. Hardware flashing and flight validation remain pending. The app starts at `0x20000`. [Firmware and flash guide](firmware固件/built已编译固件/APM/ArduCopter-4.7.3-d9c5097c-spoolfix1/README.md) · [Patch and regression results](firmware固件/src编译源代码资料/APM/spoolfix1.md)
 - **ArduCopter 4.7.0-beta7 spoolfix1** is the retained patched beta version. [Firmware and flash guide](firmware固件/built已编译固件/APM/ArduCopter-4.7.0-beta7-97775f82-spoolfix1/README.md)
 

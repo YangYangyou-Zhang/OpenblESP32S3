@@ -1,0 +1,1 @@
+277b5ac81b059ec604726e045bfbdcdcee77b361a6d70161b17cf5b66d13b5e3  OpenblESP32S3-ArduCopter-4.7.3-usb-i2c-r2.zip

@@ -21,6 +21,7 @@ OpenblESP32S3 支持 ArduPilot（APM）和 PX4 两条固件线。两者使用同
 
 ### ArduPilot
 
+- **ArduCopter 4.7.3 USB I²C r2 预览版**在两路 I²C 上探测 SPL06 和 BMP280，加入 15 个 I²C 罗盘后端和 5 个光流后端。交叉编译、静态核验和主机回归通过，r2 待实板测试。[下载与烧录说明](firmware固件/built已编译固件/APM/ArduCopter-4.7.3-usb-i2c-r2/README.md) · [USB、WiFi、串口与传感器配置](firmware固件/src编译源代码资料/APM/releases/4.7.3/interfaces/README.md)
 - **ArduCopter 4.7.3 spoolfix1** 修复无电调遥测时的地面怠速放行。43 项主机检查全部通过，待刷板和试飞。应用地址是 `0x20000`。[固件与烧录说明](firmware固件/built已编译固件/APM/ArduCopter-4.7.3-d9c5097c-spoolfix1/README.md) · [补丁与回归结果](firmware固件/src编译源代码资料/APM/spoolfix1.md)
 - **ArduCopter 4.7.0-beta7 spoolfix1** 是保留的已修复测试版。[固件与烧录说明](firmware固件/built已编译固件/APM/ArduCopter-4.7.0-beta7-97775f82-spoolfix1/README.md)
 

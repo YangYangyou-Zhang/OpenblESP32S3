@@ -1,0 +1,252 @@
+{
+  "target": "esp32s3Openbl",
+  "firmware_string": "ArduCopter V4.7.3 OpenblS3-USB-I2C-r2 (d9c5097c)",
+  "base_revision": "d9c5097c3d8333435712ffed86bca8ce00c4bb46",
+  "idf_revision": "cc3203dc4f087ab41b434afff1ed7520c6d90993",
+  "idf_version_from_images": "v5.3.1-cc3203dc4f",
+  "source_revisions_verified": 48,
+  "gcc": "13.2.0",
+  "gcc_distribution": "esp-13.2.0_20240530",
+  "python": "Python 3.12.12",
+  "cmake": "cmake version 3.30.9",
+  "build_jobs": 16,
+  "flash_settings": {
+    "flash_mode": "dio",
+    "flash_size": "8MB",
+    "flash_freq": "80m"
+  },
+  "flash_files": {
+    "0x0": {
+      "file": "bootloader/bootloader.bin",
+      "size": 19520,
+      "sha256": "dc24017593532e8faa9ce086858ba0c027bab0ad6467633589d286c3eccbb468"
+    },
+    "0x10000": {
+      "file": "partition_table/partition-table.bin",
+      "size": 3072,
+      "sha256": "f4bc7c29b47dd1244aecd181bcc80e46be065822ddfabd11e954f9d75edf927c"
+    },
+    "0x20000": {
+      "file": "ardupilot.bin",
+      "size": 1720400,
+      "sha256": "e0cd48a80e00035140ff063dd7ffffe191ba874b0692bc0ff7038fd65d2ed7b7"
+    }
+  },
+  "partitions": {
+    "nvs": {
+      "type": 1,
+      "subtype": 2,
+      "offset": 69632,
+      "size": 24576,
+      "flags": 0
+    },
+    "phy_init": {
+      "type": 1,
+      "subtype": 1,
+      "offset": 94208,
+      "size": 4096,
+      "flags": 0
+    },
+    "factory": {
+      "type": 0,
+      "subtype": 0,
+      "offset": 131072,
+      "size": 3145728,
+      "flags": 0
+    },
+    "storage": {
+      "type": 69,
+      "subtype": 0,
+      "offset": 3276800,
+      "size": 262144,
+      "flags": 0
+    }
+  },
+  "factory_free_bytes": 1425328,
+  "partition_table_matches_r1": true,
+  "esp_images_checksum_and_appended_sha256_verified": true,
+  "partition_table_md5_verified": true,
+  "elf_sha256": "3b2a3e321383c485a60077dcc3c068b9a318150806f73530b9fdbd93939f2878",
+  "linker_static_memory": {
+    "dram_data": 0,
+    "dram_bss": 0,
+    "dram_rodata": 0,
+    "dram_other": 0,
+    "used_dram": 0,
+    "dram_total": 0,
+    "used_dram_ratio": 0,
+    "dram_remain": 0,
+    "iram_vectors": 0,
+    "iram_text": 0,
+    "iram_other": 0,
+    "used_iram": 0,
+    "iram_total": 0,
+    "used_iram_ratio": 0,
+    "iram_remain": 0,
+    "diram_data": 22024,
+    "diram_bss": 68552,
+    "diram_text": 97083,
+    "diram_vectors": 1027,
+    "diram_rodata": 0,
+    "diram_other": 0,
+    "diram_total": 341760,
+    "used_diram": 188686,
+    "used_diram_ratio": 0.5521008895131087,
+    "diram_remain": 153074,
+    "flash_code": 1327232,
+    "flash_rodata": 272652,
+    "flash_other": 256,
+    "used_flash_non_ram": 1600140,
+    "total_size": 1720274
+  },
+  "barometer_startup_probes": [
+    {
+      "driver": "BMP280",
+      "bus": 0,
+      "address": "0x76"
+    },
+    {
+      "driver": "BMP280",
+      "bus": 0,
+      "address": "0x77"
+    },
+    {
+      "driver": "SPL06",
+      "bus": 0,
+      "address": "0x76"
+    },
+    {
+      "driver": "SPL06",
+      "bus": 0,
+      "address": "0x77"
+    },
+    {
+      "driver": "BMP280",
+      "bus": 1,
+      "address": "0x76"
+    },
+    {
+      "driver": "BMP280",
+      "bus": 1,
+      "address": "0x77"
+    },
+    {
+      "driver": "SPL06",
+      "bus": 1,
+      "address": "0x76"
+    },
+    {
+      "driver": "SPL06",
+      "bus": 1,
+      "address": "0x77"
+    }
+  ],
+  "i2c_bus_masks": {
+    "all": 3,
+    "internal": 1,
+    "external": 2
+  },
+  "i2c_buses": [
+    {
+      "bus": 0,
+      "sda_gpio": 11,
+      "scl_gpio": 10,
+      "speed_hz": 400000,
+      "internal": true,
+      "software": true
+    },
+    {
+      "bus": 1,
+      "sda_gpio": 40,
+      "scl_gpio": 41,
+      "speed_hz": 100000,
+      "internal": false,
+      "software": false
+    }
+  ],
+  "compass_backends": [
+    "HMC5843",
+    "QMC5883L",
+    "QMC5883P",
+    "IST8308",
+    "IST8310",
+    "LIS3MDL",
+    "IIS2MDC",
+    "AK09916",
+    "MMC3416",
+    "MMC5XX3",
+    "RM3100",
+    "BMM150",
+    "BMM350",
+    "AK8963",
+    "MAG3110"
+  ],
+  "optical_flow_backends": {
+    "1": "PX4Flow",
+    "4": "CXOF",
+    "5": "MAVLink",
+    "7": "MSP",
+    "8": "UPFLOW"
+  },
+  "board_interface_defaults": {
+    "wifi_udp": {
+      "serial": 1,
+      "port": 14550
+    },
+    "usb_mavlink2": {
+      "serial": 5,
+      "esp_idf_primary_and_secondary_console_disabled": true
+    },
+    "physical_uart": [
+      {
+        "serial": 0,
+        "uart": 0,
+        "tx_gpio": 43,
+        "rx_gpio": 44
+      },
+      {
+        "serial": 3,
+        "uart": 1,
+        "tx_gpio": 18,
+        "rx_gpio": 17
+      },
+      {
+        "serial": 2,
+        "uart": 2,
+        "tx_gpio": 21,
+        "rx_gpio": 12
+      }
+    ],
+    "battery": {
+      "monitor": 3,
+      "pin": 2,
+      "adc_unit": 1,
+      "adc_channel": 1,
+      "hal_divider_gain": 11,
+      "voltage_multiplier": 1.0,
+      "voltage_offset": 0.0
+    }
+  },
+  "optical_flow_default_type": 0,
+  "takeoff_check": {
+    "size": 163,
+    "sha256": "82866904712599294cec21e5cff7cfe90f55e690709a1410a30ef75392da06c1",
+    "same_patched_source_as_r1_sha256": "14debaaa0b1031acfc0a53142327baabbf8bd2ab0ef84a4968863a89e2b2e31d"
+  },
+  "spoolfix1_host_checks_passed": 43,
+  "physical_board_tests": "pending for r2",
+  "source_input_sha256": {
+    "build.sh": "0dc744226419f5cc4052f61beb637cabd9c6a49300da51d2eb17805be65e698e",
+    "ardupilot.patch": "bc1381d35502e5e40c43d206fc447bcf50eb87588d49d7f59f99c0a0788ebd5a",
+    "esp-idf.patch": "c6ddffc2cef624a2dd0da324defbabb6e186518067b581d7ca7627e18b66f845",
+    "extra-hwdef.dat": "805c8cbae8bd0ed3b18444c9749d2740f901b47ae1fbea7ef14f6fd750a31267",
+    "sdkconfig.defaults": "f64e0555e80725a7d4e1cd7ed0682ccade62fbe783320bc80a5bc9a12810d802",
+    "i2c-r2/ardupilot.patch": "12d0a80e2c877edf3961580793709718a824e010819722ad64b667e09c0061e8",
+    "i2c-r2/extra-hwdef.dat": "17f858e1f081893ec286626d8b988d02a83a667c46ad56016fd8f0947346bf73"
+  },
+  "software_i2c_host_regression": {
+    "passed": 19,
+    "total": 19,
+    "log": "i2c-regression-results.txt"
+  }
+}

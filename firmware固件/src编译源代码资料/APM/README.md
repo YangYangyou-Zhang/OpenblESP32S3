@@ -8,6 +8,12 @@ The build target is `esp32s3Openbl` and its embedded board name is `OpenblESP32S
 [ArduCopter 4.7.3 构建记录](releases/4.7.3/README.md) · [Openbl 定制固件与烧录清单](../../built已编译固件/APM/ArduCopter-4.7.3-d9c5097c-spoolfix1/README.md)。已核对嵌入版本、分区和怠速修复代码；43/43 项主机检查通过，未上板。  
 [ArduCopter 4.7.3 build record](releases/4.7.3/README.md) · [Openbl firmware and flash layout](../../built已编译固件/APM/ArduCopter-4.7.3-d9c5097c-spoolfix1/README.md). The embedded version, partitions and takeoff fix have been verified; 43/43 host checks passed. No board test has been performed.
 
+## USB、WiFi、串口与传感器 / USB, WiFi, UARTs and sensors
+
+`OpenblS3-USB-r1` 基于 4.7.3 spoolfix1，提供原生 USB MAVLink、WiFi UDP、三个硬件 UART 和 GPIO2 电压监测。USB 和 WiFi 双链路已通过台架验证。`OpenblS3-USB-I2C-r2` 增加两路气压计探测、I²C 罗盘和光流驱动，接模块后的识别待实测。[r2 预览版下载与校验](../../built已编译固件/APM/ArduCopter-4.7.3-usb-i2c-r2/README.md) · [接口映射、校准、传感器与复现构建](releases/4.7.3/interfaces/README.md)
+
+`OpenblS3-USB-r1` provides native USB MAVLink, WiFi UDP, three hardware UARTs and GPIO2 battery voltage monitoring on 4.7.3 spoolfix1. The USB and WiFi links passed bench tests. `OpenblS3-USB-I2C-r2` adds barometer probing on both buses, I²C compasses and optical flow. Module detection awaits hardware tests. [r2 preview download and verification](../../built已编译固件/APM/ArduCopter-4.7.3-usb-i2c-r2/README.md) · [Interface mapping, calibration, sensors and build instructions](releases/4.7.3/interfaces/README.md)
+
 ## 怠速修复 / Ground-idle fix
 
 4.7.3 和 beta7 都受同一问题影响：无 ESC 遥测时，`Copter::takeoff_check()` 被编译成空函数，不能清除电机升速阻塞。**0001 修正这个条件编译；0002 保留本板有刷 PWM 的首次启动默认值；0003 只影响 Waf 构建。** 见[故障链路、改动位置及两版验证结果](spoolfix1.md)。  

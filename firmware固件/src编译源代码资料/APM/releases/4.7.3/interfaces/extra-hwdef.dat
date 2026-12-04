@@ -1,0 +1,13 @@
+# Inherit the stable Openbl board definition and supply the interfaces build version.
+define AP_CUSTOM_FIRMWARE_STRING "ArduCopter V4.7.3 OpenblS3-USB-r1"
+
+# Third descriptor: UART2, RX GPIO12, TX GPIO21. GPIO2 remains the battery ADC.
+ESP32_SERIAL UART_NUM_2 GPIO_NUM_12 GPIO_NUM_21
+
+define HAL_ESP32_USB_SERIAL_JTAG 1
+define DEFAULT_SERIAL5_PROTOCOL 2
+
+# AnalogIn applies the board divider gain of 11 before AP_BattMonitor.
+define HAL_BATT_MONITOR_DEFAULT 3
+define HAL_BATT_VOLT_PIN 2
+define HAL_BATT_VOLT_SCALE 1.0f
