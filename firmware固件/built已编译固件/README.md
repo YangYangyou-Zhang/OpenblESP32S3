@@ -10,8 +10,6 @@ All compiled firmware (PX4 / ArduPilot) is published via GitHub and Gitee Releas
 | PX4 full WiFi v1.16.0-rc1 | [px4-full-wifi-v1.16.0-rc1.md](px4-full-wifi-v1.16.0-rc1.md) | [GitHub](https://github.com/YangYangyou-Zhang/OpenblESP32S3/releases/tag/px4-full-wifi-v1.16.0-rc1) · [Gitee](https://gitee.com/zhangyangyangyou/OpenblESP32S3/releases/tag/px4-full-wifi-v1.16.0-rc1) |
 | PX4 full no-WiFi v1.16.0-rc1 | [px4-full-nowifi-v1.16.0-rc1.md](px4-full-nowifi-v1.16.0-rc1.md) | [GitHub](https://github.com/YangYangyou-Zhang/OpenblESP32S3/releases/tag/px4-full-nowifi-v1.16.0-rc1) · [Gitee](https://gitee.com/zhangyangyangyou/OpenblESP32S3/releases/tag/px4-full-nowifi-v1.16.0-rc1) |
 | ArduCopter 4.7.3 USB I²C r3 | [apm-4.7.3-usb-i2c-r3.md](apm-4.7.3-usb-i2c-r3.md) | [GitHub](https://github.com/YangYangyou-Zhang/OpenblESP32S3/releases/tag/apm-4.7.3-usb-i2c-r3) · [Gitee](https://gitee.com/zhangyangyangyou/OpenblESP32S3/releases/tag/apm-4.7.3-usb-i2c-r3) |
-| ArduCopter 4.7.3 spoolfix1 | [apm-4.7.3-spoolfix1.md](apm-4.7.3-spoolfix1.md) | [GitHub](https://github.com/YangYangyou-Zhang/OpenblESP32S3/releases/tag/apm-4.7.3-spoolfix1) · [Gitee](https://gitee.com/zhangyangyangyou/OpenblESP32S3/releases/tag/apm-4.7.3-spoolfix1) |
-| ArduCopter 4.7.0-beta7 spoolfix1 | [apm-4.7.0-beta7-spoolfix1.md](apm-4.7.0-beta7-spoolfix1.md) | [GitHub](https://github.com/YangYangyou-Zhang/OpenblESP32S3/releases/tag/apm-4.7.0-beta7-spoolfix1) · [Gitee](https://gitee.com/zhangyangyangyou/OpenblESP32S3/releases/tag/apm-4.7.0-beta7-spoolfix1) |
 
 ## 烧录方式 / Flashing method
 
